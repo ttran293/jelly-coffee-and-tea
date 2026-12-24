@@ -33,7 +33,7 @@ export async function GET(request: Request) {
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="jellys-lab-${recipes.length}-cards-${side}.pdf"`,
+      "Content-Disposition": `attachment; filename="jellys-${recipes.length}-cards-${side}.pdf"`,
       "Cache-Control": "no-store",
     },
   });

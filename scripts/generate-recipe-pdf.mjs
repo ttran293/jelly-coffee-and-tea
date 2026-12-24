@@ -4,7 +4,6 @@ import ts from "typescript";
 import sharp from "sharp";
 import { PDFDocument, PrintScaling, rgb } from "pdf-lib";
 
-// Use the same recipe content and artwork as the site, without running Next.js.
 async function loadSource(relativePath) {
   const source = await readFile(new URL(relativePath, import.meta.url), "utf8");
   const { outputText } = ts.transpileModule(source, {
@@ -26,8 +25,8 @@ const recipes = recipeIds.map((id) => {
   return recipe;
 });
 const pdf = await PDFDocument.create();
-pdf.setTitle("Jelly's Lab - 10 Double-Sided Drink Recipe Cards");
-pdf.setAuthor("Jelly's Lab");
+pdf.setTitle("Jelly's - 10 Double-Sided Drink Recipe Cards");
+pdf.setAuthor("Jelly's");
 pdf.setSubject("5 drink recipes, 2 copies each. US Letter, actual size, duplex long-edge flip. 3.5 x 2.1 inch cards matching the SVG preview.");
 pdf.catalog.getOrCreateViewerPreferences().setPrintScaling(PrintScaling.None);
 const ink = rgb(0.25, 0.34, 0.51);
@@ -36,8 +35,6 @@ const cardWidth = 252;
 const cardHeight = cardWidth * CARD_SIZE.height / CARD_SIZE.width;
 const left = (612 - cardWidth * 2) / 2;
 const bottom = (792 - cardHeight * 5) / 2;
-// Render precisely the flat preview's SVG. The old sheet variant moved the
-// header/body and enlarged the hole; stretching it also distorted the type.
 async function renderPreview(recipe, side) {
   return sharp(Buffer.from(cardSvg("spring", recipe, side)), { density: 300 })
     .resize({ width: 1500 }).png().toBuffer();
