@@ -1,6 +1,8 @@
-# Jelly's Lab
+# Jelly's
 
-A recipe notebook with three collections: Coffee/Tea in Spring Mist for coffee, tea, and toppings; Food in Butter Paper for appetizers, sauces, and food; and Drinks in Blueberry for cocktails and mocktails. Each recipe has ingredients and steps and can be added to a printable card selection. The card section has a Three.js book-ring preview and matching printable front and back artwork for the selected collection. The site also has a Supabase visit counter; the selected collection is saved in a one-year cookie.
+Open the Recipes tab to browse coffee, tea, and toppings. Drag objects around the desk, flip Jelly's photo, or open the envelope to stamp the guestbook. Favorites and desk preferences stay in the browser.
+
+The previous site is available at `/classic`. The desk's card preview is hidden while printing is on hold.
 
 ## Run locally
 
@@ -15,9 +17,17 @@ Open `http://127.0.0.1:5173/`.
 
 ## Visit counter
 
-Create `.env.local` from `.env.example` and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. The secret is read only by `app/api/visits/route.ts`. Local environment files are ignored by `.gitignore`.
+Create `.env.local` from `.env.example` and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. The visit counter and guestbook read the secret on the server. Local environment files are ignored by `.gitignore`.
 
 Run [`supabase/page-visits.sql`](supabase/page-visits.sql) once in the Supabase SQL Editor. The counter records one visit per browser every 24 hours; refreshes show the current total. Set the same two variables in Vercel's project environment settings for the deployed counter.
+
+## Guestbook
+
+Open the envelope to leave one of 12 stamps. The newest stamps appear first, 24 per page. An open guestbook refreshes every 30 seconds. No account, nickname, or message is needed.
+
+Development uses a shared SQLite database in `work/guestbook.sqlite` so local tests stay off the public site. To test against Supabase, set `GUESTBOOK_USE_SUPABASE=true` in `.env.local` and restart the dev server. Production uses Supabase with the same server-only environment variables as the visit counter. For a new database, apply [guestbook.sql](supabase/guestbook.sql) once.
+
+The API sets a 10-second cooldown cookie. The database also caps new stamps at 60 per minute across all visitors. Existing browser-only stamps stay private.
 
 ## Build
 
@@ -27,7 +37,7 @@ npm run build
 
 The site uses Next.js. Vercel should use the Next.js framework preset and the default `.next` output directory.
 
-The main page is in `app/page.tsx`, its styles are in `app/globals.css`, and the drink images are in `public/`.
+The homepage loads the notebook from `app/desk/desk.tsx`. Desk styles live in `app/desk/desk.css`, artwork in `public/desk/`, and shared recipes in `app/recipes.ts`.
 
 ## Sound credit
 
