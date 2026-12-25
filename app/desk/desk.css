@@ -1,4 +1,6 @@
 #jdesk {
+  -webkit-user-select: none;
+  user-select: none;
   container-type: inline-size;
   color-scheme: light;
   --display: "Fraunces Variable", Georgia, serif;
@@ -701,6 +703,8 @@ body:has(#jdesk) {
   color: #35556e;
 }
 #jdesk .tools input {
+  -webkit-user-select: text;
+  user-select: text;
   border: 1px solid #66837666;
   border-radius: 5px;
   background: #fffefa94;
