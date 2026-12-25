@@ -12,7 +12,7 @@ const layout = { ...SHEET_CARD_INCHES, columns: 2, rows: 5 } as const;
 
 export async function cardSheetPdf(recipes: CardRecipe[], side: PrintSheetSide, renderSide: RenderCardSide, backOffsetMm = { x: 0, y: 0 }) {
   const pdf = await PDFDocument.create();
-  pdf.setTitle(`${recipes.length} Jelly's Lab recipe card ${side}s`);
+  pdf.setTitle(`${recipes.length} Jelly's recipe card ${side}s`);
   pdf.setSubject(`US Letter sheets of 3.5 × 2 inch card ${side}s`);
   const preferences = pdf.catalog.getOrCreateViewerPreferences();
   preferences.setPrintScaling(PrintScaling.None);
@@ -45,7 +45,6 @@ export async function cardSheetPdf(recipes: CardRecipe[], side: PrintSheetSide, 
       });
     });
 
-    // Short marks stay in the page margins, clear of the printed card faces.
     for (let column = 0; column <= layout.columns; column++) {
       const x = left + column * cardWidth;
       page.drawLine({ start: { x, y: bottom - 11 }, end: { x, y: bottom - 2 }, thickness: 0.5, color: markColor });

@@ -5,7 +5,7 @@ import "./globals.css";
 import "./card/card.css";
 
 export const metadata: Metadata = {
-  title: "Jelly's Lab | Coffee & Tea Recipes",
+  title: "Jelly's | Coffee & Tea Recipes",
   description: "Coffee and tea recipes, with foams, creams, and syrups to make them yours.",
   icons: { icon: "/favicon.svg?v=3", shortcut: "/favicon.svg?v=3" },
 };

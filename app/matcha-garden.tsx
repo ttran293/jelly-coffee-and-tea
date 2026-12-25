@@ -30,7 +30,6 @@ type Flower = { color: string; name: string; size: number; petals: number };
 function plant(id: string, x: number, top: number, flower: Flower, trailing = false): Part[] {
   const root = { x: 400 + (x - 400) * 0.04, y: 236 };
   const lean = x - root.x;
-  // Leave the glass almost upright, then tip the last stretch back toward center.
   const c1 = { x: root.x + lean * (trailing ? 0.25 : 0.1), y: trailing ? 210 : 178 };
   const c2 = { x: root.x + lean * (trailing ? 0.85 : 1.07), y: trailing ? top - 42 : top + 34 };
   const foliage: Shape[] = [line(`M${root.x} ${root.y}C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${x} ${top}`, 1.25)];
@@ -107,8 +106,6 @@ function nestCup(part: Part): Part {
   };
 }
 
-// Every stem starts inside the matcha. Back foliage is occluded by the glass;
-// two trailing sprigs cross the rim in front, making the shared origin visible.
 const BOUQUET: Part[] = [
   ...plant("edge-cream", 292, 118, { color: "#e5ce8a", name: "the left cream daisy", size: 15, petals: 11 }),
   ...plant("coral", 268, 78, { color: "#dc927c", name: "the coral cosmos", size: 22, petals: 6 }),
@@ -150,7 +147,6 @@ const PARTS: Part[] = [
   ] },
 ];
 
-// Crops from the shared fallen-petal layer let each petal drift down at its own pace.
 const PETAL_BOXES: Box[] = [
   [279, 359, 34, 29], [313, 362, 21, 17], [469, 358, 36, 31],
   [244, 367, 29, 24], [339, 377, 31, 18], [415, 374, 27, 19], [500, 365, 26, 24],
@@ -200,7 +196,6 @@ function makePart(part: Part, index: number): RenderPart {
       paints.globalAlpha = item.solid ? 1 : 0.68;
       paints.fillStyle = item.color;
       paints.fill(p);
-      // Transparent pigment pools toward one edge, under the original ink.
       const wash = paints.createRadialGradient(left + width * 0.2, top + height * 0.15, 0, left + width * 0.5, top + height * 0.5, Math.max(width, height));
       wash.addColorStop(0, "#ffffff70");
       wash.addColorStop(0.6, "#ffffff00");
@@ -255,11 +250,11 @@ function makePart(part: Part, index: number): RenderPart {
   return { ...part, paths, mask, grey, painted, reveal: surface(width * 2, height * 2), done: false, angle: 0, hover: 0 };
 }
 
-export function MatchaGarden() {
+export function MatchaGarden({ colored = false }: { colored?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<Engine | null>(null);
-  const [painted, setPainted] = useState<string[]>([]);
+  const [painted, setPainted] = useState<string[]>(() => colored ? PARTS.map(part => part.id) : []);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -271,6 +266,7 @@ export function MatchaGarden() {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const hitContext = surface(1, 1).getContext("2d")!;
     const parts = PARTS.map(makePart);
+    if (colored) for (const part of parts) part.done = true;
     let frame = 0;
     let width = 0;
     let height = 0;
@@ -371,7 +367,6 @@ export function MatchaGarden() {
         context.translate(part.pivot.x, part.pivot.y);
         context.rotate(part.angle);
         context.translate(-part.pivot.x, -part.pivot.y);
-        // Occlude earlier ink while revealing the live page background below.
         context.globalCompositeOperation = "destination-out";
         context.drawImage(part.mask, x, y, w, h);
         context.globalCompositeOperation = "source-over";
@@ -418,7 +413,6 @@ export function MatchaGarden() {
         }
         context.restore();
       }
-      // Painting a bloom answers at the shared source: the surface of the tea.
       ripples = ripples.filter((ripple) => time - ripple.start < 1600);
       context.save();
       context.beginPath();
@@ -538,7 +532,7 @@ export function MatchaGarden() {
       motion.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, []);
+  }, [colored]);
 
   return <figure className="matcha-garden" aria-label="A paintable flower garden growing from a glass of matcha">
     <div className="matcha-garden__stage" ref={stageRef}>
@@ -547,7 +541,7 @@ export function MatchaGarden() {
         {PARTS.map((part) => <button key={part.id} type="button" className="matcha-garden__target" style={{ left: `${(part.box[0] + part.box[2] / 2) / WIDTH * 100}%`, top: `${(part.box[1] + part.box[3] / 2) / HEIGHT * 100}%` }} aria-label={`Paint ${part.name}`} aria-pressed={painted.includes(part.id)} disabled={playing} onFocus={() => engineRef.current?.focus(part.id)} onBlur={() => engineRef.current?.focus(null)} onClick={() => engineRef.current?.paint(part.id)}><span aria-hidden="true">+</span></button>)}
       </div>
     </div>
-    <figcaption className="matcha-garden__caption"><button type="button" onClick={() => { stageRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" }); engineRef.current?.animate(); }} disabled={!ready || playing}>{playing ? "blooming…" : "watch it bloom ↗"}</button><button type="button" onClick={() => engineRef.current?.reset()} disabled={!painted.length && !playing}>start over ↺</button></figcaption>
+    <figcaption className="matcha-garden__caption"><button type="button" onClick={() => { if (!colored) stageRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" }); engineRef.current?.animate(); }} disabled={!ready || playing}>{playing ? "blooming…" : "watch it bloom ↗"}</button><button type="button" onClick={() => engineRef.current?.reset()} disabled={!painted.length && !playing}>start over ↺</button></figcaption>
     <span className="matcha-garden__status" aria-live="polite">{playing ? "Ink is rising from the cup into the flowers, then petals fall." : painted.length ? `${painted.length} ${painted.length === 1 ? "part" : "parts"} painted. Each part keeps its own color.` : "An unpainted ink drawing. Tab to a part and press Enter to paint it, or watch it bloom."}</span>
   </figure>;
 }

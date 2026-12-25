@@ -1,0 +1,881 @@
+#jdesk {
+  -webkit-user-select: none;
+  user-select: none;
+  container-type: inline-size;
+  color-scheme: light;
+  --display: "Fraunces Variable", Georgia, serif;
+  --writing: "Kalam", cursive;
+  --text: "Source Sans 3 Variable", system-ui, sans-serif;
+  --body-size: clamp(1.0625rem, 0.84rem + 0.46cqw, 1.25rem);
+  --action-size: clamp(0.9375rem, 0.8rem + 0.32cqw, 1.125rem);
+  font: 400 var(--body-size)/1.45 var(--text);
+  color: #263e46;
+}
+#jdesk * {
+  box-sizing: border-box;
+}
+#jdesk button {
+  cursor: pointer;
+}
+#jdesk button:focus-visible {
+  outline: 3px solid #bd572a;
+  outline-offset: 3px;
+}
+#jdesk .mat {
+  position: relative;
+  overflow: visible;
+  height: max(610px, 100svh);
+  background-color: #a5bca9;
+  background-image:
+    linear-gradient(117deg, #ffffe955, transparent 50%, #344c4126),
+    linear-gradient(#faffea44 1px, transparent 1px), linear-gradient(90deg, #faffea44 1px, transparent 1px);
+  background-size:
+    auto,
+    3cqw 3cqw,
+    3cqw 3cqw;
+}
+#jdesk .mat:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  background: url(/desk/grain.png);
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+}
+#jdesk .brand,
+#jdesk .reset,
+#jdesk .desk-visits {
+  position: absolute;
+  color: #253f39;
+}
+#jdesk .brand {
+  left: 3%;
+  top: 3%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 16px monospace;
+}
+#jdesk .brand h1 {
+  font: italic 620 clamp(1.55rem, 3.1cqw, 2.5rem)/1.12 var(--display);
+  letter-spacing: -0.05em;
+}
+#jdesk .reset {
+  top: 4%;
+  right: 3%;
+  font: 550 var(--action-size)/1.3 var(--text);
+  z-index: 199;
+}
+#jdesk .desk-visits {
+  right: calc((100% - 100vw) / 2 + clamp(16px, 2vw, 32px));
+  bottom: clamp(24px, 4svh, 44px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 4px 3px 11px;
+  border-radius: 3px;
+  background: #fff9e8;
+  box-shadow: 0 1px 1px #34483655, 1px 3px 5px #34483629;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 600 1rem/1.25 var(--text);
+}
+#jdesk .desk-visits strong {
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: #253f39;
+  color: #fff9e8;
+  font: 600 1em/1.25 "IBM Plex Mono", monospace;
+  letter-spacing: .05em;
+}
+#jdesk .journal {
+  position: absolute;
+  left: 24.5%;
+  width: 51%;
+  top: 17%;
+  height: 74%;
+  transform: rotate(-3deg);
+  background: #fffbed;
+  border-radius: 3px 14px 14px 3px;
+  box-shadow:
+    1px 2px #c8c0aa,
+    2px 4px #fffae8,
+    3px 6px #b7b09a,
+    4px 8px #fff6dc,
+    5px 12px #264959,
+    9px 17px 18px #233c3360;
+}
+#jdesk .tabs {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: min(80%, 22rem);
+  gap: 5px;
+}
+#jdesk .tabs button {
+  border-radius: 6px 6px 0 0;
+  padding: 9px 4px;
+  background: #efd28a;
+  font: 590 var(--action-size)/1.25 var(--text);
+}
+#jdesk .tabs button:nth-child(2) {
+  background: #f1b29a;
+}
+#jdesk .tabs button:nth-child(3) {
+  background: #b6d6e4;
+}
+#jdesk .tabs button:hover {
+  filter: brightness(1.05);
+}
+#jdesk .tabs button[aria-current] {
+  font-weight: 750;
+  color: #162e33;
+  position: relative;
+}
+#jdesk .tabs button[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0 auto;
+  height: 10px;
+  background: inherit;
+  border-radius: 6px 6px 0 0;
+}
+#jdesk .rings {
+  position: absolute;
+  top: 3%;
+  bottom: 3%;
+  left: -4%;
+  width: 9%;
+  background:
+    radial-gradient(ellipse 48% 16% at 50% 50%, #faf6dc 5%, #8f927f 36%, #2a3839 70%, transparent 78%),
+    radial-gradient(circle at 79% 50%, #34362d 14%, transparent 17%);
+  background-size: 100% 6.25%;
+  z-index: 2;
+}
+#jdesk .page {
+  height: 100%;
+  padding: 6% 7% 4% 11%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform-origin: 2% center;
+  background-color: #fffbed;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  background-image: repeating-linear-gradient(transparent 0 26px, #95b5ce38 26px 27px);
+  overflow: hidden;
+}
+#jdesk .turn-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+#jdesk .turn-layer[data-direction="back"]:not(:empty) {
+  z-index: -1;
+}
+#jdesk .paper-fold {
+  position: absolute;
+  left: -50%;
+  top: -25%;
+  width: 175%;
+  max-width: none;
+  height: 130%;
+  z-index: 1;
+  pointer-events: none;
+}
+#jdesk .page.cover-page {
+  padding-inline: 9%;
+  text-align: center;
+}
+#jdesk .page small {
+  font:
+    500 clamp(0.75rem, 1.15cqw, 0.875rem)/1.4 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  color: #87513b;
+}
+#jdesk .page h2 {
+  font: italic 480 clamp(2rem, 4.65cqw, 4.125rem)/1.09 var(--display);
+  letter-spacing: -0.04em;
+  margin: 4% 0 1%;
+  color: #223b46;
+}
+
+#jdesk .caption {
+  font: 400 clamp(1.125rem, 2.05cqw, 1.6rem)/1.2 var(--writing);
+  color: #35577d;
+}
+#jdesk .foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 5%;
+  font: 580 clamp(1rem, 1.8cqw, 1.25rem)/1.3 var(--text);
+}
+
+#jdesk .foot button:hover,
+#jdesk .row:hover {
+  color: #ad482c;
+}
+
+#jdesk .obj {
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+  transform: rotate(var(--angle, 0deg));
+  transition: scale 0.18s;
+  cursor: grab;
+}
+#jdesk .obj:hover {
+  scale: 1.04;
+}
+#jdesk .obj:focus-visible {
+  z-index: 12;
+}
+#jdesk .photo {
+  top: 20%;
+  left: 3%;
+  width: 18%;
+  --angle: -11deg;
+  background: linear-gradient(120deg, #fffef6, #f4efdf);
+  padding: 1cqw 1cqw .55cqw;
+  border-radius: 2px;
+  box-shadow: inset 0 1px #fff, 0 1px #bdb6a1, 1px 3px 3px #27362b40, 4px 9px 12px #27362b33;
+}
+#jdesk .portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #efe9da;
+  box-shadow: inset 0 1px 3px #44372127;
+}
+#jdesk .portrait img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 51%;
+  transform: scale(1.55);
+}
+#jdesk .caption {
+  display: block;
+  padding-top: .5cqw;
+  transform: rotate(-2deg);
+}
+#jdesk .photo::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -7%;
+  left: 23%;
+  width: 54%;
+  aspect-ratio: 3.3;
+  background: url(/desk/washi.webp) center / contain no-repeat;
+  opacity: .82;
+  transform: rotate(5deg);
+}
+#jdesk .glass {
+  width: 21%;
+  right: 1.7%;
+  top: 16%;
+  border-radius: 50%;
+  filter: drop-shadow(1px 3px 2px #412b1d57) drop-shadow(.75cqw 1.2cqw .85cqw #25372c66);
+}
+#jdesk .glass img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#jdesk .pencil {
+  left: 79%;
+  top: 49%;
+  height: 37%;
+  width: 1.8%;
+  --angle: 12deg;
+  border-radius: .3cqw .3cqw 0 0;
+  background: linear-gradient(90deg, #a96019, #ffe291 8%, #efab31 24%, #ffd25d 25%, #f5b335 69%, #ce7e19 70%, #a65b14);
+  filter: drop-shadow(1px 2px 1px #40301f66) drop-shadow(4px 5px 3px #2c322744);
+}
+#jdesk .pencil::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #44251155, #ffffff65 25%, transparent 55%, #29190c66),
+    linear-gradient(#e98977 0 44%, #966c41 45%, #f3d591 49%, #a97e42 53%, #efd596 58%, #c39855 79%, #7e5628 83%, #ffe5ad 88%, #805823 100%);
+}
+#jdesk .pencil span {
+  writing-mode: vertical-rl;
+  color: #513618;
+  font: bold 1cqw/1 monospace;
+  letter-spacing: .12em;
+  text-shadow: 1px 0 #ffe097;
+}
+#jdesk .pencil::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(100% - 1px);
+  width: 100%;
+  aspect-ratio: 1 / 1.95;
+  clip-path: polygon(0 0, 100% 0, 53% 100%, 47% 100%);
+  background:
+    linear-gradient(transparent 74%, #353433 75%, #171919),
+    linear-gradient(82deg, #ad6430 24%, #fad7a0 25% 49%, #e6b47a 50% 69%, #bd8045 70%);
+}
+#jdesk .mail {
+  left: 2.8%;
+  top: 65%;
+  width: 18.5%;
+  aspect-ratio: 1.54;
+  background: url(/desk/envelope.webp) center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px #47362355) drop-shadow(3px 7px 5px #24362742);
+  --angle: 9deg;
+}
+#jdesk .mail span {
+  position: absolute;
+  bottom: 5%;
+  left: 0;
+  width: 100%;
+  color: #593d25;
+  font: 400 1.85cqw/1 var(--writing);
+  transform: rotate(-2deg);
+}
+#jdesk .seal,
+#jdesk .paw-print {
+  --angle: 14deg;
+}
+#jdesk .seal {
+  left: 84%;
+  top: 68%;
+  width: 11%;
+  aspect-ratio: .96;
+  background: url(/desk/stamp.webp) center / contain no-repeat;
+  filter: drop-shadow(1px 3px 1px #43251a77) drop-shadow(.6cqw .9cqw .55cqw #22342666);
+}
+#jdesk .seal svg {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: 27%;
+  transform: translate(-50%, -50%);
+  color: #ffdfa3;
+  filter: drop-shadow(0 -1px 1px #4d160d);
+}
+#jdesk .paw-print {
+  position: absolute;
+  rotate: var(--angle);
+  width: clamp(22px, 4.3cqw, 60px);
+  translate: -50% -50%;
+  pointer-events: none;
+  color: #a63423;
+  mix-blend-mode: multiply;
+  opacity: .76;
+}
+#jdesk .paw-print svg {
+  display: block;
+  width: 100%;
+}
+#jdesk .inside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  margin-top: 0;
+  font: 400 var(--body-size)/1.5 var(--text);
+}
+
+#jdesk .leaf-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  container-type: normal;
+  overflow-wrap: anywhere;
+}
+#jdesk .leaf-body > * {
+  flex: none;
+  width: 100%;
+}
+#jdesk .leaf-body > [data-away] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#jdesk .index-head {
+  flex: none;
+  padding-bottom: 8px;
+}
+#jdesk .page:not(.cover-page) .foot {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-top: 8px;
+  font-size: var(--action-size);
+}
+#jdesk .foot button:first-child {
+  text-align: left;
+}
+#jdesk .foot button:last-child {
+  text-align: right;
+}
+#jdesk .folio {
+  font: 400 1rem/1.2 var(--writing);
+  font-variant-numeric: tabular-nums;
+  color: #815037;
+}
+#jdesk .page {
+  touch-action: pan-y pinch-zoom;
+}
+#jdesk .inside h2 {
+  font-size: clamp(1.7rem, 3.1cqw, 2.6rem);
+  margin: 0 0 14px;
+}
+#jdesk .inside label,
+#jdesk .row {
+  display: block;
+  text-align: left;
+  padding: 5px 0;
+}
+#jdesk .row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.6ch 1fr;
+  align-items: baseline;
+  gap: 0.45rem;
+  line-height: 1.3;
+}
+#jdesk .inside label:has(:checked) {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+#jdesk .inside ol {
+  padding-left: 24px;
+}
+#jdesk .inside li {
+  margin-bottom: 8px;
+}
+#jdesk .inside button.mark {
+  font-size: clamp(1.25rem, 2.45cqw, 1.7rem);
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 50%;
+}
+#jdesk .stamp-tray {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  margin: 16px 0;
+  background: #d3b16c1c;
+  padding: 6px;
+  border: 1px solid #b58d573d;
+  border-radius: 8px;
+}
+#jdesk .mark:hover,
+#jdesk .mark:focus-visible {
+  background: #d3b16c4d;
+}
+#jdesk .mark:active {
+  transform: scale(0.88);
+}
+#jdesk .stamp-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 1.35rem;
+}
+#jdesk .stamp-history span {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+}
+#jdesk .stamp-history span:nth-child(odd) {
+  transform: rotate(-9deg);
+}
+#jdesk .stamp-history span:nth-child(even) {
+  transform: rotate(7deg);
+}
+#jdesk .inside p {
+  margin: 10px 0;
+}
+@container (max-width:680px) {
+  #jdesk .mat {
+    height: max(100svh, calc(642px + 21cqw));
+  }
+  #jdesk .journal {
+    top: 113px;
+    left: 7.5%;
+    width: 85%;
+    height: 426px;
+    transform: rotate(-2deg);
+  }
+  #jdesk .page h2 {
+    font-size: clamp(1.7rem, 8.35cqw, 2.7rem);
+  }
+  #jdesk .photo,
+  #jdesk .glass,
+  #jdesk .pencil,
+  #jdesk .mail,
+  #jdesk .seal {
+    top: 577px;
+  }
+  #jdesk .photo {
+    left: 5%;
+    width: 21%;
+  }
+  #jdesk .caption {
+    font-size: 0.92rem;
+  }
+  #jdesk .glass {
+    width: 20%;
+    left: 76%;
+  }
+  #jdesk .mail {
+    left: 31%;
+    width: 21%;
+  }
+  #jdesk .mail span {
+    font-size: 2.4cqw;
+  }
+  #jdesk .seal {
+    left: 58%;
+    width: 13%;
+  }
+  #jdesk .pencil {
+    top: 30%;
+    left: 95%;
+    width: 2.6%;
+    height: 25%;
+    --angle: 2deg;
+  }
+  #jdesk .desk-visits {
+    font-size: .94rem;
+    right: 16px;
+    bottom: 20px;
+  }
+  #jdesk .brand span {
+    display: none;
+  }
+}
+
+html:has(#jdesk) {
+  scrollbar-width: none;
+}
+html:has(#jdesk)::-webkit-scrollbar {
+  display: none;
+}
+body:has(#jdesk) {
+  background: #a5bca9 !important;
+}
+body:has(#jdesk)::before,
+body:has(#jdesk)::after {
+  display: none;
+}
+#jdesk {
+  max-width: clamp(860px, 132svh, 1460px);
+  margin: auto;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
+#jdesk .mat {
+  overflow: visible;
+}
+#jdesk .mat::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc((100% - 100vw) / 2);
+  background: inherit;
+  pointer-events: none;
+}
+#jdesk .mat::after {
+  inset: 0 calc((100% - 100vw) / 2);
+}
+body:has(#jdesk) {
+  overflow-x: clip;
+}
+
+#jdesk .brand img {
+  image-rendering: pixelated;
+}
+#jdesk .reset {
+  display: flex;
+  gap: 18px;
+}
+#jdesk .reset button {
+  min-height: 30px;
+}
+#jdesk .reset button:hover {
+  color: #98412b;
+}
+#jdesk .portrait span {
+  align-self: center;
+  font: 400 clamp(11px, 1.8cqw, 22px)/1.25 var(--writing);
+}
+#jdesk .obj:active {
+  cursor: grabbing;
+  z-index: 10;
+  scale: 1.04;
+}
+#jdesk .seal:active {
+  scale: .97;
+  filter: drop-shadow(1px 2px 1px #43251a77);
+}
+#jdesk .page:focus {
+  outline: none;
+}
+#jdesk .journal {
+  transition: transform 0.48s ease;
+}
+#jdesk .journal.open {
+  transform: rotate(-0.8deg);
+}
+
+#jdesk .tabs button {
+  box-shadow: inset 0 -4px 4px #51391e14;
+}
+#jdesk .matcha-garden {
+  width: 112%;
+  align-self: center;
+  margin: auto 0;
+  font: 500 0.875rem/1.25 var(--text);
+}
+#jdesk .matcha-garden__stage {
+  /* The glass is centered at x=405 in the 720-unit drawing. */
+  --garden-view-left: calc(405 - var(--garden-view-width) / 2);
+  max-height: 32cqw;
+}
+#jdesk .matcha-garden__caption {
+  justify-content: center;
+  padding: 4px 0;
+  color: #455644;
+}
+#jdesk .matcha-garden__caption button:disabled {
+  cursor: default;
+}
+#jdesk .foot {
+  padding-top: 3%;
+  gap: 6px;
+}
+#jdesk .foot button {
+  min-height: 35px;
+}
+
+#jdesk .inside h2 {
+  margin: 8px 0 15px;
+}
+#jdesk .inside h3 {
+  font-weight: bold;
+  margin-top: 18px;
+}
+#jdesk .inside ol {
+  list-style: decimal;
+}
+#jdesk .inside label {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  cursor: pointer;
+}
+#jdesk .inside input[type="checkbox"] {
+  accent-color: #425a48;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+#jdesk .inside label:has(:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#jdesk .tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font: 550 var(--action-size)/1.5 var(--text);
+  color: #35556e;
+}
+#jdesk .tools button,
+#jdesk .inside a,
+#jdesk summary {
+  color: #315777;
+  cursor: pointer;
+}
+#jdesk .tools button {
+  min-height: 36px;
+}
+#jdesk .matcha-garden__caption button,
+#jdesk summary {
+  text-decoration: none;
+}
+#jdesk .tools button:hover,
+#jdesk .inside a:hover,
+#jdesk summary:hover,
+#jdesk .matcha-garden__caption button:hover:not(:disabled) {
+  color: #98412b;
+}
+#jdesk .inside .row:hover {
+  background: #bac8a52e;
+}
+#jdesk .inside .row {
+  padding: 9px 0;
+  min-height: 44px;
+}
+#jdesk .card-3d-wrap {
+  height: 100%;
+  background: transparent;
+  border: none;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+#jdesk .card-3d-actions {
+  position: static;
+  justify-content: center;
+  font: 550 var(--action-size)/1.4 var(--text);
+}
+#jdesk .card-3d-actions > span,
+#jdesk .card-3d-fallback + .card-3d-actions {
+  display: none;
+}
+#jdesk .card-3d-actions button {
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  color: #315777;
+}
+#jdesk .card-3d-actions button:hover {
+  color: #98412b;
+}
+#jdesk .notice:not(:empty) {
+  position: absolute;
+  bottom: 1%;
+  background: #fffae9;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  max-width: 92%;
+  font: 500 var(--action-size)/1.25 var(--text);
+  pointer-events: none;
+  box-shadow: 0 2px 4px #0002;
+  text-align: center;
+  z-index: 15;
+}
+@container (max-width:680px) {
+  #jdesk .mat {
+    overflow: hidden;
+  }
+  #jdesk .brand,
+  #jdesk .reset {
+    top: 15px;
+  }
+  #jdesk .reset {
+    gap: 10px;
+    font-size: 0.875rem;
+  }
+  #jdesk .tabs {
+    width: 86%;
+    gap: 3px;
+  }
+  #jdesk .tabs button {
+    min-height: 38px;
+    padding-inline: 4px;
+  }
+  #jdesk .matcha-garden {
+    width: min(106%, 320px);
+  }
+  #jdesk .matcha-garden__stage {
+    max-height: none;
+    --garden-view-width: 600;
+  }
+  #jdesk .page {
+    padding: 19px 5% 12px 9%;
+  }
+  #jdesk .page.cover-page {
+    padding-inline: 7%;
+  }
+
+  #jdesk .pencil {
+    left: 96%;
+  }
+  #jdesk .caption {
+    display: block;
+  }
+  #jdesk .journal.open {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #jdesk .journal,
+  #jdesk .obj {
+    transition: none;
+  }
+}
+
+@container (max-width:365px) {
+  #jdesk .stamp-tray {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+#jdesk .guest-controls,
+#jdesk .guest-controls div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 550 var(--action-size)/1.4 var(--text);
+  color: #35556e;
+}
+#jdesk .guest-controls button {
+  min-width: 32px;
+  min-height: 40px;
+}
+#jdesk .guest-controls button:disabled,
+#jdesk .mark:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+#jdesk .mark:disabled:hover {
+  background: none;
+}
+#jdesk .next-leaf::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 23px;
+  aspect-ratio: 1;
+  border-radius: 4px 0 0 0;
+  background: linear-gradient(135deg, #e3d9ba 0%, #f6edd2 47%, #b5a987 51%, #ddd5bb 72%);
+  box-shadow: -2px -2px 4px #654e2326;
+  transition: width 0.18s ease;
+}
+#jdesk .next-leaf:is(:hover, :focus-visible)::after {
+  width: 29px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #jdesk .next-leaf::after {
+    transition: none;
+  }
+}

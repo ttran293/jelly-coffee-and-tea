@@ -16,7 +16,6 @@ const sheetHole = {
   radiusY: CARD_SIZE.height * 0.125 / SHEET_CARD_INCHES.height,
 } as const;
 
-// Share white paper and the original blue inks across previews and downloads.
 const printPalette = { paper: "#ffffff", ink: "#263b5c", accent: "#6478aa", smallInk: "#405781", muted: "#5c7180", line: "#a3b6c8" };
 
 export function cardPalette() {
@@ -24,7 +23,6 @@ export function cardPalette() {
 }
 
 const xml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-// Keep matching roles identical on both sides, including rasterized downloads.
 const cardType = {
   title: 'font-family="Arial, Helvetica, sans-serif" font-size="57" font-weight="700" letter-spacing="-2"',
   label: 'font-family="Courier New, monospace" font-size="24" font-weight="600" letter-spacing="4"',
@@ -63,7 +61,7 @@ export function cardSvg(_theme: ThemeName, recipe: CardRecipe, side: CardSide, t
     return `${start}
   <rect x="18" y="18" width="1014" height="594" rx="12" fill="none" stroke="${color.line}" stroke-width="2"/>
   <text x="72" y="72" fill="${smallInk}" ${cardType.label}>A LITTLE CUP CLUB</text>
-  <text x="69" y="170" fill="${color.ink}" ${cardType.title}>jelly's lab</text>
+  <text x="69" y="170" fill="${color.ink}" ${cardType.title}>jelly's</text>
   <text x="770" y="104" transform="rotate(-4 882 85)" fill="${color.accent}" font-family="Segoe UI Symbol, IBM Plex Mono, monospace" font-size="72" font-weight="500" letter-spacing="-8">U・ᴥ・U</text>
   <path d="M70 197h910" stroke="${color.line}" stroke-width="2"/>
   ${stamps}
@@ -96,7 +94,7 @@ export function cardSvg(_theme: ThemeName, recipe: CardRecipe, side: CardSide, t
   <g font-family="Arial, Helvetica, sans-serif" font-size="26" fill="${color.ink}">
     ${steps}
   </g>
-  <text x="72" y="570" fill="${smallInk}" ${cardType.caption}>LAB NOTE: ${xml(recipe.note)}</text>
+  <text x="72" y="570" fill="${smallInk}" ${cardType.caption}>NOTE: ${xml(recipe.note)}</text>
 </svg>`;
 }
 

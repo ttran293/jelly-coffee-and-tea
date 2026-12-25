@@ -1,9 +1,9 @@
-import { cookies } from "next/headers";
-import DrinksPage from "./drinks-page";
-import { readCollectionTheme, THEME_COOKIE } from "./theme";
+import Desk from "./desk/desk";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/source-sans-3";
+import "@fontsource/kalam/latin-400.css";
+import "./desk/desk.css";
 
-export default async function Home() {
-  const cookieStore = await cookies();
-  const initialTheme = readCollectionTheme(cookieStore.get(THEME_COOKIE)?.value);
-  return <DrinksPage initialTheme={initialTheme} />;
+export default function Home() {
+  return <Desk />;
 }
