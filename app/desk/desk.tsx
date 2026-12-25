@@ -417,7 +417,7 @@ export default function Desk() {
               go("read", (number + 1 + Math.floor(Math.random() * (drinks.length - 1))) % drinks.length)
             }
           >
-            <Image src="/desk/iced-coffee.svg" width={240} height={240} alt="" draggable={false} />
+            <Image src="/desk/coffee.webp" width={520} height={538} alt="" draggable={false} unoptimized />
           </Item>
           <Item
             name="pencil"
@@ -433,7 +433,6 @@ export default function Desk() {
           </Item>
           <Item name="mail" label="Open guestbook" onTap={() => go("guest")}>
             <span>guestbook</span>
-            <i>♥</i>
           </Item>
           <Item name="seal" label={(favorite ? "Unsave " : "Save ") + r.name} onTap={stamp}>
             <span>{favorite ? "★" : "☆"}</span>

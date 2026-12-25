@@ -273,73 +273,69 @@
   right: 1.7%;
   top: 16%;
   border-radius: 50%;
-  aspect-ratio: 1;
-  background: repeating-radial-gradient(#b78956 0 2px, #eac18c 3px 5px);
-  box-shadow: 4px 9px 10px #26433466;
+  filter: drop-shadow(1px 3px 2px #412b1d57) drop-shadow(.75cqw 1.2cqw .85cqw #25372c66);
 }
 #jdesk .glass img {
   display: block;
-  filter: drop-shadow(4px 6px 4px #1b2b2188);
+  width: 100%;
+  height: auto;
 }
 #jdesk .pencil {
   left: 79%;
   top: 49%;
   height: 37%;
-  width: 2%;
+  width: 1.8%;
   --angle: 12deg;
-  background: linear-gradient(90deg, #ac581e, #ffc654 22% 66%, #ce7b2b 70%);
-  border-top: 2cqw solid #334553;
-  box-shadow: 4px 5px 6px #2225;
+  border-radius: .3cqw .3cqw 0 0;
+  background: linear-gradient(90deg, #a96019, #ffe291 8%, #efab31 24%, #ffd25d 25%, #f5b335 69%, #ce7e19 70%, #a65b14);
+  filter: drop-shadow(1px 2px 1px #40301f66) drop-shadow(4px 5px 3px #2c322744);
+}
+#jdesk .pencil::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 12%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #44251155, #ffffff65 25%, transparent 55%, #29190c66),
+    linear-gradient(#e98977 0 44%, #966c41 45%, #f3d591 49%, #a97e42 53%, #efd596 58%, #c39855 79%, #7e5628 83%, #ffe5ad 88%, #805823 100%);
 }
 #jdesk .pencil span {
   writing-mode: vertical-rl;
-  font: 1.2cqw monospace;
+  color: #513618;
+  font: bold 1cqw/1 monospace;
+  letter-spacing: .12em;
+  text-shadow: 1px 0 #ffe097;
 }
-#jdesk .pencil:after {
+#jdesk .pencil::after {
   content: "";
   position: absolute;
   left: 0;
-  top: 100%;
+  top: calc(100% - 1px);
   width: 100%;
-  height: 3.5cqw;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(#efc792 74%, #202831 74%);
+  aspect-ratio: 1 / 1.95;
+  clip-path: polygon(0 0, 100% 0, 53% 100%, 47% 100%);
+  background:
+    linear-gradient(transparent 74%, #353433 75%, #171919),
+    linear-gradient(82deg, #ad6430 24%, #fad7a0 25% 49%, #e6b47a 50% 69%, #bd8045 70%);
 }
 #jdesk .mail {
   left: 2.8%;
   top: 65%;
-  width: 17.5%;
-  aspect-ratio: 1.44;
-  background: #eac58e;
-  box-shadow: 3px 5px 9px #273e3344;
+  width: 18.5%;
+  aspect-ratio: 1.54;
+  background: url(/desk/envelope.webp) center / contain no-repeat;
+  filter: drop-shadow(1px 2px 1px #47362355) drop-shadow(3px 7px 5px #24362742);
   --angle: 9deg;
-}
-#jdesk .mail:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #ffdfae;
-  clip-path: polygon(0 0, 100% 0, 50% 62%);
 }
 #jdesk .mail span {
   position: absolute;
-  bottom: 7%;
+  bottom: 5%;
   left: 0;
   width: 100%;
-  font: 400 1.95cqw/1 var(--writing);
-}
-#jdesk .mail i {
-  position: absolute;
-  left: 40%;
-  top: 35%;
-  width: 20%;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #b24b37;
-  color: #ffe8bb;
-  font: 2cqw Georgia;
+  color: #593d25;
+  font: 400 1.85cqw/1 var(--writing);
+  transform: rotate(-2deg);
 }
 #jdesk .seal {
   left: 84%;
@@ -539,7 +535,7 @@
     width: 21%;
   }
   #jdesk .mail span {
-    font-size: 3.25cqw;
+    font-size: 2.4cqw;
   }
   #jdesk .seal {
     left: 58%;
@@ -614,10 +610,6 @@ body:has(#jdesk) {
   cursor: grabbing;
   z-index: 10;
   scale: 1.04;
-}
-#jdesk .glass img {
-  width: 100%;
-  height: auto;
 }
 #jdesk .page:focus {
   outline: none;
