@@ -1,3 +1,5 @@
+"use client";
+
 import dynamic from "next/dynamic";
 import { CARD_RECIPES } from "../card/recipes";
 import { recipes } from "../recipes";
@@ -10,5 +12,5 @@ const stacks = new Map(
 
 export function RecipeCards({ recipeId }: { recipeId: string }) {
   const stack = stacks.get(recipeId);
-  return stack ? <Card3D theme="spring" recipes={stack} featuredIndex={0} /> : null;
+  return stack ? <Card3D recipes={stack} /> : null;
 }

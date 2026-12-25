@@ -9,7 +9,6 @@ export function useLeaves(section: string) {
   useLayoutEffect(() => {
     const area = content.current;
     if (!area) return;
-    let anchor: Element | null = null;
     function layout() {
       if (!area || !area.clientHeight) return;
       const blocks = Array.from(area.children) as HTMLElement[];
@@ -30,8 +29,7 @@ export function useLeaves(section: string) {
         pages.push(page);
         used += heights[i];
       }
-      const active = Math.min(page, anchor ? (pages[blocks.indexOf(anchor as HTMLElement)] ?? leaf) : leaf);
-      anchor = null;
+      const active = Math.min(page, leaf);
       blocks.forEach((block, i) => block.toggleAttribute("data-away", pages[i] !== active));
       setCount(page + 1);
       setLeaf(active);
@@ -44,20 +42,12 @@ export function useLeaves(section: string) {
       for (const block of area.children) resize.observe(block);
       layout();
     }
-    function follow(event: Event) {
-      if (event.target instanceof HTMLDetailsElement) {
-        anchor = event.target;
-        layout();
-      }
-    }
     const observer = new MutationObserver(watch);
     observer.observe(area, { childList: true });
-    area.addEventListener("toggle", follow, true);
     watch();
     return () => {
       resize.disconnect();
       observer.disconnect();
-      area.removeEventListener("toggle", follow, true);
     };
   }, [section, leaf]);
   return { content, leaf, count, setLeaf };

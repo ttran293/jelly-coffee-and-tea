@@ -250,11 +250,11 @@ function makePart(part: Part, index: number): RenderPart {
   return { ...part, paths, mask, grey, painted, reveal: surface(width * 2, height * 2), done: false, angle: 0, hover: 0 };
 }
 
-export function MatchaGarden({ colored = false }: { colored?: boolean }) {
+export function MatchaGarden() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<Engine | null>(null);
-  const [painted, setPainted] = useState<string[]>(() => colored ? PARTS.map(part => part.id) : []);
+  const [painted, setPainted] = useState<string[]>(() => PARTS.map(part => part.id));
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -266,7 +266,7 @@ export function MatchaGarden({ colored = false }: { colored?: boolean }) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const hitContext = surface(1, 1).getContext("2d")!;
     const parts = PARTS.map(makePart);
-    if (colored) for (const part of parts) part.done = true;
+    for (const part of parts) part.done = true;
     let frame = 0;
     let width = 0;
     let height = 0;
@@ -532,7 +532,7 @@ export function MatchaGarden({ colored = false }: { colored?: boolean }) {
       motion.removeEventListener("change", syncMotion);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, [colored]);
+  }, []);
 
   return <figure className="matcha-garden" aria-label="A paintable flower garden growing from a glass of matcha">
     <div className="matcha-garden__stage" ref={stageRef}>
@@ -541,7 +541,7 @@ export function MatchaGarden({ colored = false }: { colored?: boolean }) {
         {PARTS.map((part) => <button key={part.id} type="button" className="matcha-garden__target" style={{ left: `${(part.box[0] + part.box[2] / 2) / WIDTH * 100}%`, top: `${(part.box[1] + part.box[3] / 2) / HEIGHT * 100}%` }} aria-label={`Paint ${part.name}`} aria-pressed={painted.includes(part.id)} disabled={playing} onFocus={() => engineRef.current?.focus(part.id)} onBlur={() => engineRef.current?.focus(null)} onClick={() => engineRef.current?.paint(part.id)}><span aria-hidden="true">+</span></button>)}
       </div>
     </div>
-    <figcaption className="matcha-garden__caption"><button type="button" onClick={() => { if (!colored) stageRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" }); engineRef.current?.animate(); }} disabled={!ready || playing}>{playing ? "blooming…" : "watch it bloom ↗"}</button><button type="button" onClick={() => engineRef.current?.reset()} disabled={!painted.length && !playing}>start over ↺</button></figcaption>
+    <figcaption className="matcha-garden__caption"><button type="button" onClick={() => { engineRef.current?.animate(); }} disabled={!ready || playing}>{playing ? "blooming…" : "watch it bloom ↗"}</button><button type="button" onClick={() => engineRef.current?.reset()} disabled={!painted.length && !playing}>start over ↺</button></figcaption>
     <span className="matcha-garden__status" aria-live="polite">{playing ? "Ink is rising from the cup into the flowers, then petals fall." : painted.length ? `${painted.length} ${painted.length === 1 ? "part" : "parts"} painted. Each part keeps its own color.` : "An unpainted ink drawing. Tab to a part and press Enter to paint it, or watch it bloom."}</span>
   </figure>;
 }

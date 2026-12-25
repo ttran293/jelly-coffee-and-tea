@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import * as THREE from "three";
-import type { ThemeName } from "../theme";
+import "./card.css";
 import { CARD_SIZE, cardDataUrl, cardPalette } from "./artwork";
 import type { CardRecipe } from "./recipes";
 import { playCardFlip, playCardGrab, preloadBark } from "../sound";
@@ -42,7 +42,7 @@ function printedFace(shape: THREE.Shape) {
   return geometry;
 }
 
-export function Card3D({ theme, recipes, featuredIndex }: { theme: ThemeName; recipes: CardRecipe[]; featuredIndex: number }) {
+export function Card3D({ recipes }: { recipes: CardRecipe[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rotation = useRef({ x: -0.08, y: -0.28 });
   const drag = useRef<{ x: number; y: number } | null>(null);
@@ -81,7 +81,7 @@ export function Card3D({ theme, recipes, featuredIndex }: { theme: ThemeName; re
     const loader = new THREE.TextureLoader();
     const textures: THREE.Texture[] = [];
     const loadArt = (recipeIndex: number, side: "front" | "back") => {
-      const texture = loader.load(cardDataUrl(theme, recipes[recipeIndex], side, true));
+      const texture = loader.load(cardDataUrl(recipes[recipeIndex], side, true));
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
       textures.push(texture);
@@ -91,9 +91,9 @@ export function Card3D({ theme, recipes, featuredIndex }: { theme: ThemeName; re
     const frontShape = cardShape();
     const backShape = cardShape(true);
     const cardMeshes: THREE.Mesh[] = [];
-    recipes.forEach((_, index) => {
+    recipes.slice(0, 3).forEach((_, index) => {
       const group = new THREE.Group();
-      const rank = (index - featuredIndex + recipes.length) % recipes.length;
+      const rank = index;
       group.position.set(holeX, holeY, 0.08 - rank * 0.06);
       group.rotation.z = -rank * 0.035;
 
@@ -181,15 +181,15 @@ export function Card3D({ theme, recipes, featuredIndex }: { theme: ThemeName; re
       textures.forEach((texture) => texture.dispose());
       renderer.dispose();
     };
-  }, [theme, recipes, featuredIndex]);
+  }, [recipes]);
 
   return <div className="card-3d-wrap">
-    {supported ? <canvas ref={canvasRef} className="card-3d-canvas" aria-label={`Interactive Three.js book ring with ${recipes.length} recipe cards; ${recipes[featuredIndex].title} on top`} onPointerDown={(event) => { const sounding = hitCard.current(event.clientX, event.clientY); drag.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); if (sounding) playCardGrab(); }} onPointerMove={(event) => {
+    {supported ? <canvas ref={canvasRef} className="card-3d-canvas" aria-label={`Interactive Three.js book ring with ${recipes.length} recipe cards; ${recipes[0].title} on top`} onPointerDown={(event) => { const sounding = hitCard.current(event.clientX, event.clientY); drag.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); if (sounding) playCardGrab(); }} onPointerMove={(event) => {
       if (!drag.current) return;
       rotation.current.y += (event.clientX - drag.current.x) * 0.009;
       rotation.current.x += (event.clientY - drag.current.y) * 0.006;
       drag.current = { x: event.clientX, y: event.clientY };
-    }} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }} /> : <Image className="card-3d-fallback" src={cardDataUrl(theme, recipes[featuredIndex], "front")} width={CARD_SIZE.width} height={CARD_SIZE.height} unoptimized alt={`${recipes[featuredIndex].title} recipe card`} />}
+    }} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }} /> : <Image className="card-3d-fallback" src={cardDataUrl(recipes[0], "front")} width={CARD_SIZE.width} height={CARD_SIZE.height} unoptimized alt={`${recipes[0].title} recipe card`} />}
     <div className="card-3d-actions"><div className="card-3d-buttons"><button type="button" onClick={() => { rotation.current.y += Math.PI; playCardFlip(); }}>flip stack ↻</button><button type="button" onClick={() => { rotation.current = { x: -0.08, y: -0.28 }; playCardGrab(); }}>reset view</button></div><span>drag to rotate 360°</span></div>
   </div>;
 }

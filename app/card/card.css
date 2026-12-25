@@ -1,92 +1,36 @@
-.card-3d-wrap { position: relative; isolation: isolate; height: clamp(340px, 47vw, 560px); overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--page) 45%, var(--accent-ink) 55%) 0%, color-mix(in srgb, var(--page) 65%, var(--accent-ink) 35%) 100%); }
-html[data-theme="cloud"] .card-3d-wrap { background: radial-gradient(ellipse at 52% 29%, #b5c9e7 0%, #91aed8 72%, #7698c9 100%); }
-html[data-theme="blush"] .card-3d-wrap { background: radial-gradient(ellipse at 52% 29%, #e6b8ce 0%, #cc9fb9 70%, #ad83a4 100%); }
-html[data-theme="spring"] .card-3d-wrap { background: radial-gradient(ellipse at 52% 29%, #bcd4cf 0%, #99b5c0 70%, #7895af 100%); }
-html[data-theme="nightfall"] .card-3d-wrap { background: radial-gradient(ellipse at 52% 28%, #c0ccef 0%, #839bcd 68%, #5360a2 100%); }
-html[data-theme="peach"] .card-3d-wrap { background: radial-gradient(ellipse at 52% 28%, #e5ad9d 0%, #a87988 68%, #5a5279 100%); }
-html[data-theme="tidal"] .card-3d-wrap { background: radial-gradient(ellipse at 52% 28%, #e4bdcf 0%, #9dbfc2 68%, #609a9e 100%); }
-html[data-theme="garden"] .card-3d-wrap { background: radial-gradient(ellipse at 52% 28%, #e7b8c6 0%, #a8ad9c 68%, #648b71 100%); }
-.card-3d-wrap::before { content: ""; position: absolute; left: 28%; right: 28%; bottom: 14%; height: 12%; border-radius: 50%; background: #1b182d55; filter: blur(22px); }
-:is(html[data-theme="cloud"], html[data-theme="blush"], html[data-theme="spring"], html[data-theme="nightfall"], html[data-theme="peach"], html[data-theme="tidal"], html[data-theme="garden"]) .card-3d-wrap::before { background: #21345466; filter: blur(28px); }
-.card-3d-canvas, .card-3d-fallback { width: 100%; height: 100%; display: block; position: relative; touch-action: none; }
+.card-3d-wrap {
+  position: relative;
+  height: 100%;
+  background: transparent;
+  border: none;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.card-3d-actions {
+  display: flex;
+  justify-content: center;
+  font: 550 var(--action-size)/1.4 var(--text);
+}
+.card-3d-actions > span,
+.card-3d-fallback + .card-3d-actions {
+  display: none;
+}
+.card-3d-actions button {
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  color: #315777;
+}
+.card-3d-actions button:hover {
+  color: #98412b;
+}
+.card-3d-canvas, .card-3d-fallback {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
 .card-3d-canvas { cursor: grab; }
 .card-3d-canvas:active { cursor: grabbing; }
 .card-3d-fallback { object-fit: contain; padding: 9%; }
-.card-3d-actions { position: absolute; bottom: 20px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted-ink); font-size: 12px; pointer-events: none; }
-.card-3d-buttons { display: flex; gap: 6px; pointer-events: auto; }
-.card-3d-actions button { pointer-events: auto; background: var(--ink); color: var(--page); border: 0; padding: 11px 15px; font: inherit; cursor: pointer; }
-:is(html[data-theme="peach"], html[data-theme="tidal"]) .card-3d-actions button:first-child { color: var(--contrast-ink); }
-:is(html[data-theme="peach"], html[data-theme="tidal"]) .card-3d-actions > span { color: var(--contrast-ink); }
-.card-3d-actions button:hover { background: var(--accent-ink); color: var(--page); }
-.card-3d-actions button + button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 10px 14px; }
-.card-3d-actions button + button:hover { background: var(--page); color: var(--accent-ink); }
-.card-3d-actions button:focus-visible, .flat-grid a:focus-visible, .card-sheet-buttons button:focus-visible, .card-sheet-review button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-
-.home-card-preview { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
-.home-card-print h3 { margin: 0; padding: 17px 0 0; color: var(--accent-ink); font-size: 14px; font-weight: 500; }
-.card-sheet-download { margin: 10px 0 24px; padding: 18px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 75%, transparent); scroll-margin-top: 20px; }
-.card-sheet-download > p { margin: 0 0 14px; color: var(--muted-ink); font-size: 12px; line-height: 1.5; }
-.card-sheet-review { margin-bottom: 14px; border: 1px solid var(--line); background: var(--page); }
-.card-sheet-review-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--accent-ink); font-size: 11px; }
-.card-sheet-review button { border: 0; background: none; color: var(--accent-ink); font: inherit; cursor: pointer; }
-.card-sheet-review button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.card-sheet-review > p { padding: 15px 12px; color: var(--muted-ink); font-size: 12px; line-height: 1.5; }
-.card-sheet-review ol { margin: 0; padding: 0; list-style: none; }
-.card-sheet-review li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; color: var(--ink); font-size: 12px; }
-.card-sheet-review li + li { border-top: 1px solid var(--line); }
-.card-sheet-recipe-name { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
-.card-sheet-recipe-name strong { display: inline-block; min-width: 29px; padding: 3px 6px; background: var(--accent-ink); color: var(--page); font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; }
-.card-sheet-review li button { flex: none; font-size: 11px; }
-.card-sheet-review-actions { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
-.card-sheet-review button:disabled { opacity: .45; cursor: not-allowed; text-decoration: none; }
-.card-sheet-download .card-sheet-count { margin-bottom: 12px; color: var(--ink); }
-.card-sheet-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.card-sheet-buttons button { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 13px 15px; border: 1px solid var(--line); background: var(--page); color: var(--ink); font: inherit; font-size: 12px; text-align: left; text-decoration: none; cursor: pointer; }
-.card-sheet-buttons button:first-child { border-color: var(--accent-ink); background: var(--accent-ink); color: var(--page); }
-.card-sheet-buttons button:hover:not(:disabled) { transform: translateY(-2px); }
-.card-sheet-buttons button:disabled { opacity: .5; cursor: not-allowed; }
-.card-sheet-buttons small { font-size: 10px; opacity: .8; }
-.card-sheet-download .card-sheet-error { margin: 10px 0 0; color: var(--accent-ink); }
-.card-back-alignment { margin: 15px 0 0; padding: 10px 12px 12px; border: 1px solid var(--line); }
-.card-back-alignment legend { padding: 0 5px; color: var(--accent-ink); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
-.card-back-alignment-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; }
-.card-back-alignment label { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 12px; }
-.card-back-alignment select { min-width: 64px; padding: 5px 7px; border: 1px solid var(--line); background: var(--page); color: var(--ink); font: inherit; cursor: pointer; }
-.card-back-alignment select:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
-.card-back-alignment p { margin: 10px 0 0; color: var(--muted-ink); font-size: 11px; line-height: 1.5; }
-.recipe-print-action button:focus-visible, .recipe-print-action a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-.nav-card-count { color: var(--accent-ink); }
-.recipe-print-action { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
-.recipe-print-action button { padding: 10px 13px; border: 1px solid var(--accent-ink); background: var(--accent-ink); color: var(--page); font: 12px "IBM Plex Mono", monospace; cursor: pointer; }
-.recipe-print-action button[aria-pressed="true"] { background: var(--page); color: var(--accent-ink); }
-.recipe-print-action button:disabled { opacity: .5; cursor: not-allowed; }
-.recipe-print-action a { color: var(--accent-ink); font-size: 12px; text-underline-offset: 3px; }
-.card-print-settings { margin: -7px 0 24px; padding: 0 2px; }
-.card-print-settings h4 { margin: 0 0 9px; color: var(--accent-ink); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
-.card-print-settings ul { margin: 0; padding-left: 19px; color: var(--muted-ink); font-size: 12px; line-height: 1.7; }
-.card-print-settings strong { color: var(--ink); font-weight: 600; }
-.home-card-print-note { margin: 3px 0 20px; color: var(--muted-ink); font-size: 12px; }
-.home-card-print-tip { margin: 16px 0 0; color: var(--muted-ink); font-size: 12px; line-height: 1.6; }
-.flat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-bottom: 8px; }
-.flat-grid figure { min-width: 0; margin: 0; }
-.flat-grid img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; box-shadow: 0 13px 27px color-mix(in srgb, var(--ink) 13%, transparent), 0 3px 7px color-mix(in srgb, var(--ink) 10%, transparent); }
-:is(html[data-theme="cloud"], html[data-theme="blush"], html[data-theme="spring"], html[data-theme="nightfall"], html[data-theme="peach"], html[data-theme="tidal"], html[data-theme="garden"]) .flat-grid img { box-shadow: 0 16px 34px #111b3d66, 0 3px 8px #111b3d44; }
-.flat-grid figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 15px; color: var(--muted-ink); font-size: 12px; letter-spacing: .07em; }
-.flat-grid a { color: var(--accent-ink); letter-spacing: 0; font-size: 12px; }
-.flat-grid a[href]:hover { text-decoration: underline; text-underline-offset: 4px; }
-.flat-grid a[aria-disabled="true"] { color: var(--muted-ink); cursor: wait; }
-
-@media (max-width: 750px) { .flat-grid, .card-sheet-buttons { grid-template-columns: 1fr; gap: 10px; } }
-@media (max-width: 480px) {
-  .card-3d-wrap { height: 310px; }
-  .card-3d-actions { bottom: 14px; left: 14px; right: 14px; }
-  .card-3d-actions > span { display: none; }
-}
-.recipe-pdf-download { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; padding: 24px; border: 1px solid var(--line); background: var(--panel); }
-.recipe-pdf-download > div { flex: 1 1 300px; }
-.recipe-pdf-download h3 { margin: 0 0 8px; font-size: 17px; font-weight: 500; }
-.recipe-pdf-download p { margin: 0; color: var(--soft-ink); font-size: 13px; line-height: 1.6; }
-.recipe-pdf-download a { display: inline-block; padding: 13px 16px; background: var(--accent-ink); color: var(--page); font-size: 13px; text-decoration: none; }
-.recipe-pdf-download a:hover { background: var(--ink); }
-.recipe-pdf-download a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
-.recipe-pdf-download small { flex-basis: 100%; color: var(--muted-ink); font-size: 11px; }
+.card-3d-buttons { display: flex; gap: 6px; }

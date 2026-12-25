@@ -2,7 +2,7 @@
 
 Open the Recipes tab to browse coffee, tea, and toppings. Drag objects around the desk, flip Jelly's photo, or open the envelope to stamp the guestbook. Tap the wooden stamp to leave paw prints. Tidy desk clears them and resets the objects.
 
-The previous site is available at `/classic`. The desk's card preview is hidden while printing is on hold.
+The notebook contains 12 coffee, tea, and topping recipes. Five recipes from the retired collections are preserved in [Other recipes](docs/other-recipes.md).
 
 ## Run locally
 
@@ -37,8 +37,10 @@ npm run build
 
 The site uses Next.js. Vercel should use the Next.js framework preset and the default `.next` output directory.
 
-The homepage loads the notebook from `app/desk/desk.tsx`. Desk styles live in `app/desk/desk.css`, artwork in `public/desk/`, and shared recipes in `app/recipes.ts`.
+The homepage loads the notebook from `app/desk/desk.tsx`. Desk styles live in `app/desk/desk.css`, artwork in `public/desk/`, and recipes in `app/recipes.ts`.
+
+The optional 3D preview in `app/desk/recipe-cards.tsx` stays outside the homepage bundle. It accepts a recipe ID and displays up to three cards. Printing is disabled.
 
 ## Sound credit
 
-The card uses a trimmed recording of [“Turning a page” by planish](https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg), released into the public domain. The original Ogg and the edited MP3 are in `public/sounds/`.
+The notebook uses a trimmed recording of [“Turning a page” by planish](https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg), released into the public domain. The original Ogg and the edited MP3 are in `public/sounds/`.
