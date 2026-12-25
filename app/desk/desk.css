@@ -228,30 +228,44 @@
   top: 20%;
   left: 3%;
   width: 18%;
-  transform-origin: center;
   --angle: -11deg;
-  background: #fffcf3;
-  padding: 1cqw;
-  box-shadow: 3px 6px 9px #263f3944;
+  background: linear-gradient(120deg, #fffef6, #f4efdf);
+  padding: 1cqw 1cqw .55cqw;
+  border-radius: 2px;
+  box-shadow: inset 0 1px #fff, 0 1px #bdb6a1, 1px 3px 3px #27362b40, 4px 9px 12px #27362b33;
 }
 #jdesk .portrait {
+  position: relative;
   display: grid;
-  place-items: end center;
+  place-items: center;
   aspect-ratio: 1;
-  background: linear-gradient(#bddeef 60%, #b5cd84 60%);
   overflow: hidden;
+  background: #efe9da;
+  box-shadow: inset 0 1px 3px #44372127;
 }
 #jdesk .portrait img {
-  width: 90%;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 51%;
+  transform: scale(1.55);
 }
-#jdesk .photo:before {
+#jdesk .caption {
+  display: block;
+  padding-top: .5cqw;
+  transform: rotate(-2deg);
+}
+#jdesk .photo::before {
   content: "";
   position: absolute;
-  top: -6%;
-  left: 20%;
-  width: 60%;
-  height: 15%;
-  background: repeating-linear-gradient(45deg, #f5d17abb 0 5px, #ffe49ebb 5px 10px);
+  z-index: 1;
+  top: -7%;
+  left: 23%;
+  width: 54%;
+  aspect-ratio: 3.3;
+  background: url(/desk/washi.webp) center / contain no-repeat;
+  opacity: .82;
   transform: rotate(5deg);
 }
 #jdesk .glass {
@@ -592,15 +606,9 @@ body:has(#jdesk) {
 #jdesk .reset button:hover {
   color: #98412b;
 }
-#jdesk .portrait {
-  place-items: end center;
-}
 #jdesk .portrait span {
   align-self: center;
   font: 400 clamp(11px, 1.8cqw, 22px)/1.25 var(--writing);
-}
-#jdesk .photo:before {
-  z-index: 1;
 }
 #jdesk .obj:active {
   cursor: grabbing;

@@ -82,10 +82,11 @@ export function Photo() {
           </span>
         ) : (
           <Image
-            src="/desk/jelly.svg"
-            width={180}
-            height={155}
-            alt="Illustration of Jelly"
+            src="/desk/jelly-hammock.jpg"
+            width={1152}
+            height={2048}
+            sizes="(max-width: 680px) 32vw, 360px"
+            alt="Jelly smiling in a green hammock under the trees"
             draggable={false}
           />
         )}
