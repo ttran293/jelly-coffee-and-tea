@@ -10,14 +10,15 @@ import { useVisits } from "../use-visits";
 import { playPaper, setAudioEnabled, unlockAudio } from "../sound";
 import { Item, PawStamp, Photo } from "./objects";
 import { Guestbook } from "./guestbook";
-import { RecipeCards } from "./recipe-cards";
 
-const showCards = false;
-const tabs = { cover: "Cover", index: "Recipes", cards: "Cards" };
-const visibleTabs = (Object.keys(tabs) as (keyof typeof tabs)[]).filter((tab) => showCards || tab !== "cards");
-type Page = keyof typeof tabs | "read" | "guest";
-const pageOrder: Page[] = ["cover", "index", "read", "cards", "guest"];
+const tabs = [
+  { id: "cover", label: "Cover" },
+  { id: "index", label: "Recipes" },
+] as const;
+const pageOrder = ["cover", "index", "read", "guest"] as const;
+type Page = (typeof pageOrder)[number];
 const key = "jelly.desk.v1";
+
 export default function Desk() {
   const visits = useVisits();
   const [page, setPage] = useState<Page>("cover");
@@ -44,7 +45,7 @@ export default function Desk() {
         setNumber(id);
         setPage("read");
       } else if (hash === "card" || hash === "print" || hash === "cards") {
-        setPage(showCards ? "cards" : "index");
+        setPage("index");
       } else if (hash === "drinks" || hash === "toppings") {
         setLeaf(hash === "toppings" ? 1 : 0);
         setPage("index");
@@ -154,13 +155,13 @@ export default function Desk() {
         </div>
         <section className={"journal " + (page === "cover" ? "" : "open")} aria-label="Recipe notebook">
           <nav className="tabs" aria-label="Notebook">
-            {visibleTabs.map((tab) => (
+            {tabs.map(({ id: tab, label }) => (
               <button
                 key={tab}
                 aria-current={tab === page || (tab === "index" && page === "read") ? "page" : undefined}
                 onClick={() => go(tab)}
               >
-                {tabs[tab]}
+                {label}
               </button>
             ))}
           </nav>
@@ -216,7 +217,7 @@ export default function Desk() {
               <>
                 <small>RECIPE NOTEBOOK &nbsp; / &nbsp; VOL. 01</small>
                 <h2>Coffee &amp; Tea</h2>
-                <MatchaGarden colored />
+                <MatchaGarden />
               </>
             ) : (
               <div className="inside">
@@ -240,11 +241,6 @@ export default function Desk() {
                         {[r.kind, r.time, r.yield].filter((x) => x !== "Not specified").join(" · ")}
                       </small>
                       <h2>{r.name}</h2>
-                      {showCards && (
-                        <div className="tools">
-                          <button onClick={() => go("cards")}>View card</button>
-                        </div>
-                      )}
                       <p>{r.description}</p>
                       {r.ingredientGroups?.map((g) => (
                         <Fragment key={g.title}>
@@ -271,7 +267,6 @@ export default function Desk() {
                       {r.lastMade && <small>Last made {r.lastMade}</small>}
                     </>
                   )}
-                  {showCards && page === "cards" && <RecipeCards recipeId={r.id} />}
                   {page === "guest" && <Guestbook />}
                 </div>
               </div>
@@ -285,22 +280,18 @@ export default function Desk() {
                     ← {page === "index" ? "Cover" : "Index"}
                   </button>
                 )}
-                {page === "cards" ? <span /> : (
-                  <span className="folio" aria-live="polite" aria-label={`Page ${leaf + 1} of ${count}`}>
-                    {leaf + 1} / {count}
-                  </span>
-                )}
+                <span className="folio" aria-live="polite" aria-label={`Page ${leaf + 1} of ${count}`}>
+                  {leaf + 1} / {count}
+                </span>
                 {leaf + 1 < count ? (
                   <button className="next-leaf" onClick={() => turn(leaf + 1)}>
                     Next →
                   </button>
                 ) : page === "read" ? (
                   <button onClick={() => go("read", (number + 1) % recipes.length)}>Next recipe →</button>
-                ) : page === "index" ? (
-                  showCards && <button onClick={() => go("cards")}>Cards →</button>
-                ) : (
+                ) : page === "guest" ? (
                   <button onClick={() => go("cover")}>Cover →</button>
-                )}
+                ) : null}
               </div>
             )}
           </div>

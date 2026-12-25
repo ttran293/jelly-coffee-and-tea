@@ -1,0 +1,28 @@
+.matcha-garden__stage { --garden-view-width: 720; --garden-view-left: 0; position: relative; width: 100%; aspect-ratio: var(--garden-view-width) / 400; overflow: hidden; }
+.matcha-garden__stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, color-mix(in srgb, #5d7385 28%, transparent) .7px, transparent 1px); background-size: 18px 18px; mask-image: radial-gradient(ellipse at 50% 60%, #000 15%, transparent 72%); }
+.matcha-garden canvas { position: absolute; top: 0; left: calc(-100% * var(--garden-view-left) / var(--garden-view-width)); display: block; width: calc(100% * 720 / var(--garden-view-width)); height: 100%; touch-action: manipulation; }
+.matcha-garden__targets { position: absolute; top: 0; left: calc(-100% * var(--garden-view-left) / var(--garden-view-width)); width: calc(100% * 720 / var(--garden-view-width)); height: 100%; pointer-events: none; }
+.matcha-garden__target { position: absolute; width: 26px; height: 26px; transform: translate(-50%, -50%); opacity: 0; border: 1px solid #63764f; border-radius: 50%; background: #f8faf3; color: #424a40; font: 18px/1 "IBM Plex Mono", monospace; pointer-events: none; }
+.matcha-garden__target:focus-visible { opacity: 1; outline: 2px solid #63764f; outline-offset: 3px; }
+.matcha-garden__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.matcha-garden__caption button {
+  padding: 4px 0;
+  flex-shrink: 0;
+  color: #5d7385;
+}
+.matcha-garden__caption button:first-child { color: #586e9f; }
+.matcha-garden__caption button:disabled { opacity: .45; }
+.matcha-garden__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .matcha-garden__stage { --garden-view-width: 560; }
+}
+@media (max-width: 760px) {
+  .matcha-garden__stage { --garden-view-width: 500; }
+}

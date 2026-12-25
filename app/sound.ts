@@ -12,7 +12,7 @@ export function setAudioEnabled(value: boolean) {
   enabled = value;
 }
 
-export function preloadPaper() {
+function preloadPaper() {
   paperFile ??= fetch("/sounds/paper-page-turn.mp3").then((response) => {
     if (!response.ok) throw new Error("Paper sound unavailable");
     return response.arrayBuffer();
@@ -51,12 +51,6 @@ export function unlockAudio() {
   audio ??= new AudioContext();
   if (audio.state === "suspended") void audio.resume();
   void decodePaper(audio).catch(() => {});
-  void decodeBark(audio).catch(() => {});
-}
-
-function readyAudio() {
-  // Nodes queued during the first gesture play as soon as resume() completes.
-  return audio;
 }
 
 function playRecordedPaper(context: AudioContext, strength: number, full: boolean) {
@@ -81,7 +75,7 @@ function playRecordedPaper(context: AudioContext, strength: number, full: boolea
 
 export function playPaper(strength = 1, full = false) {
   if (!enabled) return;
-  const context = readyAudio();
+  const context = audio;
   if (!context) return;
   if (paperBuffer) { playRecordedPaper(context, strength, full); return; }
   if (waitingForPaper) return;
@@ -90,7 +84,7 @@ export function playPaper(strength = 1, full = false) {
 }
 
 function playCardBark(level: number, rate: number, delay = 0) {
-  const context = readyAudio();
+  const context = audio;
   if (!context || !enabled) return;
   if (!barkBuffer) {
     void decodeBark(context).then(() => playCardBark(level, rate, delay)).catch(() => {});
@@ -118,31 +112,4 @@ export function playCardGrab() {
 export function playCardFlip() {
   playCardBark(0.72, 1);
   playCardBark(0.62, 1.03, 0.27);
-}
-
-function playSoftNote(pitch: number, delay: number, duration: number) {
-  const context = readyAudio();
-  if (!context || !enabled) return;
-  const start = context.currentTime + delay;
-  const tone = context.createOscillator();
-  const volume = context.createGain();
-  tone.type = "sine";
-  tone.frequency.setValueAtTime(pitch, start);
-  tone.frequency.exponentialRampToValueAtTime(pitch * 0.92, start + duration);
-  volume.gain.setValueAtTime(0.0001, start);
-  volume.gain.linearRampToValueAtTime(0.017, start + 0.012);
-  volume.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-  tone.connect(volume).connect(context.destination);
-  tone.start(start);
-  tone.stop(start + duration);
-  tone.onended = () => { tone.disconnect(); volume.disconnect(); };
-}
-
-export function playMenu() {
-  playSoftNote(490, 0, 0.065);
-}
-
-export function playTheme() {
-  playSoftNote(400, 0, 0.09);
-  playSoftNote(600, 0.07, 0.11);
 }
