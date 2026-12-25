@@ -25,7 +25,6 @@ export default function Desk() {
   const [sound, setSound] = useState(true);
   const [temporary, setTemporary] = useState(false);
   const [checked, setChecked] = useState<string[]>([]);
-  const [filter, setFilter] = useState("");
   const [layout, setLayout] = useState(0);
   const { content, leaf, count, setLeaf } = useLeaves(page + number);
   const { sheet, overlay, fold, prepareTurn } = usePageTurn(page + number + ":" + leaf);
@@ -33,19 +32,6 @@ export default function Desk() {
   const lastWheel = useRef(-Infinity);
   const indexLeaf = useRef(0);
   const r = recipes[number];
-  const visible = recipes.filter(
-    (recipe) =>
-      [
-        recipe.name,
-        recipe.kind,
-        recipe.description,
-        ...recipe.ingredients,
-        ...(recipe.ingredientGroups ?? []).flatMap((g) => g.items),
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(filter.toLowerCase().trim()),
-  );
 
   useEffect(() => {
     function sync() {
@@ -60,7 +46,7 @@ export default function Desk() {
       } else if (hash === "card" || hash === "print" || hash === "cards") {
         setPage(showCards ? "cards" : "index");
       } else if (hash === "drinks" || hash === "toppings") {
-        setFilter(hash === "toppings" ? "Topping" : "");
+        setLeaf(hash === "toppings" ? 1 : 0);
         setPage("index");
       } else if (hash === "index" || hash === "guest") {
         if (hash === "index") setLeaf(indexLeaf.current);
@@ -234,49 +220,20 @@ export default function Desk() {
               </>
             ) : (
               <div className="inside">
-                {page === "index" && (
-                  <div className="index-head">
-                    <h2>Recipe index</h2>
-                    <div className="tools">
-                      <input
-                        type="search"
-                        aria-label="Find a recipe or ingredient"
-                        placeholder="Recipe or ingredient"
-                        value={filter}
-                        onChange={(e) => {
-                          setLeaf(0);
-                          setFilter(e.target.value);
-                        }}
-                      />
-                    </div>
-                  </div>
-                )}
+                {page === "index" && <h2 className="index-head">Recipe index</h2>}
                 <div ref={content} className="leaf-body">
-                  {page === "index" && (
-                    <>
-                      {!visible.length && (
-                        <p>
-                          No recipes here.{" "}
-                          <button onClick={() => setFilter("")}>Show all</button>
-                        </p>
-                      )}
-                      {visible.map((recipe) => (
-                        <button
-                          className="row"
-                          data-chapter={
-                            !filter.trim() && recipe === recipes[drinks.length]
-                              ? ""
-                              : undefined
-                          }
-                          key={recipe.id}
-                          onClick={() => go("read", recipes.indexOf(recipe))}
-                        >
-                          <small>{String(recipes.indexOf(recipe) + 1).padStart(2, "0")}</small>
-                          <span>{recipe.name}</span>
-                        </button>
-                      ))}
-                    </>
-                  )}
+                  {page === "index" &&
+                    recipes.map((recipe, index) => (
+                      <button
+                        className="row"
+                        data-chapter={index === drinks.length ? "" : undefined}
+                        key={recipe.id}
+                        onClick={() => go("read", index)}
+                      >
+                        <small>{String(index + 1).padStart(2, "0")}</small>
+                        <span>{recipe.name}</span>
+                      </button>
+                    ))}
                   {page === "read" && (
                     <>
                       <small>
@@ -361,16 +318,7 @@ export default function Desk() {
           >
             <Image src="/desk/coffee.webp" width={520} height={538} alt="" draggable={false} unoptimized />
           </Item>
-          <Item
-            name="pencil"
-            label="Search recipes"
-            onTap={() => {
-              go("index");
-              requestAnimationFrame(() =>
-                sheet.current?.querySelector<HTMLInputElement>("input[type=search]")?.focus(),
-              );
-            }}
-          >
+          <Item name="pencil" label="Open recipe index" onTap={() => go("index")}>
             <span>JELLY ✦ HB</span>
           </Item>
           <Item name="mail" label="Open guestbook" onTap={() => go("guest")}>
@@ -378,7 +326,11 @@ export default function Desk() {
           </Item>
           <PawStamp />
         </Fragment>
-        {visits !== null && <div className="desk-visits">visits {String(visits).padStart(6, "0")}</div>}
+        {visits !== null && (
+          <div className="desk-visits">
+            Total visits <strong>{visits.toLocaleString("en-US")}</strong>
+          </div>
+        )}
         <div role="status" className="notice">
           {temporary ? "Sound preference resets on reload" : ""}
         </div>

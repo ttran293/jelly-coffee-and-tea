@@ -69,12 +69,26 @@
   z-index: 199;
 }
 #jdesk .desk-visits {
-  bottom: 2.2%;
-  left: 0;
+  right: calc((100% - 100vw) / 2 + clamp(16px, 2vw, 32px));
+  bottom: clamp(24px, 4svh, 44px);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 4px 3px 11px;
+  border-radius: 3px;
+  background: #fff9e8;
+  box-shadow: 0 1px 1px #34483655, 1px 3px 5px #34483629;
   pointer-events: none;
-  width: 100%;
-  text-align: center;
-  font: 500 0.94rem/1.3 var(--text);
+  white-space: nowrap;
+  font: 600 1rem/1.25 var(--text);
+}
+#jdesk .desk-visits strong {
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: #253f39;
+  color: #fff9e8;
+  font: 600 1em/1.25 "IBM Plex Mono", monospace;
+  letter-spacing: .05em;
 }
 #jdesk .journal {
   position: absolute;
@@ -407,12 +421,6 @@
   flex: none;
   padding-bottom: 8px;
 }
-#jdesk .index-head .tools {
-  gap: 8px;
-}
-#jdesk .index-head .tools input {
-  min-width: 0;
-}
 #jdesk .page:not(.cover-page) .foot {
   flex: none;
   display: grid;
@@ -512,7 +520,7 @@
 }
 @container (max-width:680px) {
   #jdesk .mat {
-    height: max(100svh, calc(608px + 34cqw));
+    height: max(100svh, calc(642px + 21cqw));
   }
   #jdesk .journal {
     top: 113px;
@@ -561,14 +569,21 @@
     --angle: 2deg;
   }
   #jdesk .desk-visits {
-    font-size: 0.82rem;
-    bottom: 6px;
+    font-size: .94rem;
+    right: 16px;
+    bottom: 20px;
   }
   #jdesk .brand span {
     display: none;
   }
 }
 
+html:has(#jdesk) {
+  scrollbar-width: none;
+}
+html:has(#jdesk)::-webkit-scrollbar {
+  display: none;
+}
 body:has(#jdesk) {
   background: #a5bca9 !important;
 }
@@ -702,17 +717,6 @@ body:has(#jdesk) {
   font: 550 var(--action-size)/1.5 var(--text);
   color: #35556e;
 }
-#jdesk .tools input {
-  -webkit-user-select: text;
-  user-select: text;
-  border: 1px solid #66837666;
-  border-radius: 5px;
-  background: #fffefa94;
-  flex: 1;
-  min-width: 110px;
-  width: 50%;
-  padding: 6px 9px;
-}
 #jdesk .tools button,
 #jdesk .inside a,
 #jdesk summary {
@@ -820,9 +824,6 @@ body:has(#jdesk) {
   }
   #jdesk .journal.open {
     transform: none;
-  }
-  #jdesk .desk-visits {
-    bottom: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
