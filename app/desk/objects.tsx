@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 
-type ItemProps = { name: string; label: string; onTap: () => void; children: ReactNode };
+type ItemProps = { name: string; label: string; onTap: (item: HTMLButtonElement) => void; children: ReactNode };
 
 export function Item({ name, label, onTap, children }: ItemProps) {
   const drag = useRef<{ id: number; x: number; y: number; left: number; top: number; moved: boolean } | null>(
@@ -59,11 +59,59 @@ export function Item({ name, label, onTap, children }: ItemProps) {
         drag.current = null;
       }}
       onClick={(e) => {
-        if (!e.detail || !drag.current?.moved) onTap();
+        if (!e.detail || !drag.current?.moved) onTap(e.currentTarget);
       }}
     >
       {children}
     </button>
+  );
+}
+
+function Paw() {
+  return (
+    <svg viewBox="0 0 48 46" fill="currentColor" aria-hidden="true">
+      <ellipse cx="7" cy="19" rx="4.5" ry="7" transform="rotate(-26 7 19)" />
+      <ellipse cx="17.5" cy="10" rx="5" ry="7.5" transform="rotate(-9 17.5 10)" />
+      <ellipse cx="30" cy="9" rx="5" ry="7.4" transform="rotate(12 30 9)" />
+      <ellipse cx="41" cy="18" rx="4.5" ry="7" transform="rotate(27 41 18)" />
+      <path d="M10 33C16 27 17 20 24 20S33 27 38 33C43 40 36 46 29 43Q24 41 19 43C10 46 5 40 10 33Z" />
+    </svg>
+  );
+}
+
+type Print = { id: number; x: number; y: number };
+
+export function PawStamp() {
+  const [prints, setPrints] = useState<Print[]>([]);
+  const sequence = useRef(0);
+
+  function stamp(item: HTMLButtonElement) {
+    const mat = item.parentElement!.getBoundingClientRect();
+    const box = item.getBoundingClientRect();
+    const print = {
+      id: sequence.current++,
+      x: (box.left + box.width / 2 - mat.left) / mat.width,
+      y: (box.top + box.height / 2 - mat.top) / mat.height,
+    };
+    setPrints((previous) => [...previous.slice(-39), print]);
+  }
+
+  return (
+    <>
+      {prints.map(({ id, x, y }) => (
+        <span
+          key={id}
+          className="paw-print"
+          aria-hidden="true"
+          style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
+        >
+          <Paw />
+        </span>
+      ))}
+      <Item name="seal" label="Stamp a paw print" onTap={stamp}>
+        <Paw />
+      </Item>
+    </>
   );
 }
 

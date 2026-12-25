@@ -337,30 +337,40 @@
   font: 400 1.85cqw/1 var(--writing);
   transform: rotate(-2deg);
 }
+#jdesk .seal,
+#jdesk .paw-print {
+  --angle: 14deg;
+}
 #jdesk .seal {
   left: 84%;
   top: 68%;
   width: 11%;
-  aspect-ratio: 1;
-  border-radius: 15%;
-  background: repeating-linear-gradient(90deg, #c9834d 0 3px, #d79559 4px 6px);
-  box-shadow:
-    0 4px #985231,
-    0 7px #443531,
-    5px 9px 9px #0004;
-  --angle: 14deg;
+  aspect-ratio: .96;
+  background: url(/desk/stamp.webp) center / contain no-repeat;
+  filter: drop-shadow(1px 3px 1px #43251a77) drop-shadow(.6cqw .9cqw .55cqw #22342666);
 }
-#jdesk .seal span {
-  display: grid;
-  place-items: center;
-  margin: auto;
-  width: 78%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(at 30% 20%, #de805f, #922e20 65%, #5e261b);
+#jdesk .seal svg {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: 27%;
+  transform: translate(-50%, -50%);
   color: #ffdfa3;
-  font-size: 4cqw;
-  box-shadow: 3px 5px 5px #44231a99;
+  filter: drop-shadow(0 -1px 1px #4d160d);
+}
+#jdesk .paw-print {
+  position: absolute;
+  rotate: var(--angle);
+  width: clamp(22px, 4.3cqw, 60px);
+  translate: -50% -50%;
+  pointer-events: none;
+  color: #a63423;
+  mix-blend-mode: multiply;
+  opacity: .76;
+}
+#jdesk .paw-print svg {
+  display: block;
+  width: 100%;
 }
 #jdesk .inside {
   display: flex;
@@ -611,6 +621,10 @@ body:has(#jdesk) {
   z-index: 10;
   scale: 1.04;
 }
+#jdesk .seal:active {
+  scale: .97;
+  filter: drop-shadow(1px 2px 1px #43251a77);
+}
 #jdesk .page:focus {
   outline: none;
 }
@@ -694,10 +708,6 @@ body:has(#jdesk) {
   min-width: 110px;
   width: 50%;
   padding: 6px 9px;
-}
-#jdesk .tools button[aria-pressed="true"] {
-  color: #9a4323;
-  font-weight: bold;
 }
 #jdesk .tools button,
 #jdesk .inside a,

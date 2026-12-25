@@ -8,7 +8,7 @@ import { recipes, drinks } from "../recipes";
 import { MatchaGarden } from "../matcha-garden";
 import { useVisits } from "../use-visits";
 import { playPaper, setAudioEnabled, unlockAudio } from "../sound";
-import { Item, Photo } from "./objects";
+import { Item, PawStamp, Photo } from "./objects";
 import { Guestbook } from "./guestbook";
 import { RecipeCards } from "./recipe-cards";
 
@@ -18,42 +18,23 @@ const visibleTabs = (Object.keys(tabs) as (keyof typeof tabs)[]).filter((tab) =>
 type Page = keyof typeof tabs | "read" | "guest";
 const pageOrder: Page[] = ["cover", "index", "read", "cards", "guest"];
 const key = "jelly.desk.v1";
-type Book = { notes?: Record<string, string>; favorites: string[]; stamps?: string[]; sound: boolean };
-const blank: Book = { favorites: [], sound: true };
-
-function loadBook(): Book {
-  const data = JSON.parse(localStorage.getItem(key) || "null");
-  if (!data) return blank;
-  if (!Array.isArray(data.favorites)) throw Error("Invalid notebook");
-  return {
-    ...(data.notes && typeof data.notes === "object" ? { notes: data.notes } : {}),
-    favorites: data.favorites.filter((id: string) => recipes.some((r) => r.id === id)),
-    ...(Array.isArray(data.stamps) ? { stamps: data.stamps } : {}),
-    sound: data.sound !== false,
-  };
-}
-
 export default function Desk() {
   const visits = useVisits();
   const [page, setPage] = useState<Page>("cover");
   const [number, setNumber] = useState(0);
-  const [book, setBook] = useState(blank);
+  const [sound, setSound] = useState(true);
   const [temporary, setTemporary] = useState(false);
   const [checked, setChecked] = useState<string[]>([]);
   const [filter, setFilter] = useState("");
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [layout, setLayout] = useState(0);
-  const [notice, setNotice] = useState("");
   const { content, leaf, count, setLeaf } = useLeaves(page + number);
   const { sheet, overlay, fold, prepareTurn } = usePageTurn(page + number + ":" + leaf);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const lastWheel = useRef(-Infinity);
   const indexLeaf = useRef(0);
   const r = recipes[number];
-  const favorite = book.favorites.includes(r.id);
   const visible = recipes.filter(
     (recipe) =>
-      (!favoritesOnly || book.favorites.includes(recipe.id)) &&
       [
         recipe.name,
         recipe.kind,
@@ -91,9 +72,9 @@ export default function Desk() {
     }
     const frame = requestAnimationFrame(() => {
       try {
-        const stored = loadBook();
-        setAudioEnabled(stored.sound);
-        setBook(stored);
+        const enabled = JSON.parse(localStorage.getItem(key) || "{}")?.sound !== false;
+        setAudioEnabled(enabled);
+        setSound(enabled);
       } catch {
         setTemporary(true);
       }
@@ -106,21 +87,16 @@ export default function Desk() {
     };
   }, [setLeaf]);
 
-  useEffect(() => {
-    if (!notice) return;
-    const timer = setTimeout(() => setNotice(""), 2400);
-    return () => clearTimeout(timer);
-  }, [notice]);
-
-  function update(patch: Partial<Book>) {
-    const next = { ...book, ...patch };
-    setBook(next);
-    if (!temporary) {
-      try {
-        localStorage.setItem(key, JSON.stringify(next));
-      } catch {
-        setTemporary(true);
-      }
+  function toggleSound() {
+    setAudioEnabled(!sound);
+    if (!sound) unlockAudio();
+    setSound(!sound);
+    try {
+      const settings = JSON.parse(localStorage.getItem(key) || "{}");
+      localStorage.setItem(key, JSON.stringify({ ...settings, sound: !sound }));
+      setTemporary(false);
+    } catch {
+      setTemporary(true);
     }
   }
 
@@ -136,8 +112,7 @@ export default function Desk() {
     setLeaf(next === "index" ? indexLeaf.current : 0);
     setPage(next);
     setNumber(target);
-    setNotice("");
-    if (book.sound) playPaper(0.6);
+    if (sound) playPaper(0.6);
     const hash =
       "#" +
       (next === "read" ? recipes[target].id : next === "cover" ? next : next + "/" + recipes[target].id);
@@ -149,13 +124,8 @@ export default function Desk() {
     if (destination === leaf || destination < 0 || destination >= count) return;
     prepareTurn(destination < leaf);
     setLeaf(destination);
-    if (book.sound) playPaper(0.6);
+    if (sound) playPaper(0.6);
     requestAnimationFrame(() => sheet.current?.focus({ preventScroll: true }));
-  }
-
-  function stamp() {
-    update({ favorites: favorite ? book.favorites.filter((id) => id !== r.id) : [...book.favorites, r.id] });
-    setNotice((favorite ? "Removed from favorites · " : "★ Saved · ") + r.name);
   }
 
   function ingredients(items: string[]) {
@@ -180,7 +150,7 @@ export default function Desk() {
     <main
       id="jdesk"
       onPointerDownCapture={() => {
-        if (book.sound) unlockAudio();
+        if (sound) unlockAudio();
       }}
     >
       <div className="mat">
@@ -191,15 +161,8 @@ export default function Desk() {
           </span>
         </div>
         <div className="reset">
-          <button
-            aria-pressed={book.sound}
-            onClick={() => {
-              setAudioEnabled(!book.sound);
-              if (!book.sound) unlockAudio();
-              update({ sound: !book.sound });
-            }}
-          >
-            ♪ {book.sound ? "on" : "off"}
+          <button aria-pressed={sound} onClick={toggleSound}>
+            ♪ {sound ? "on" : "off"}
           </button>
           <button onClick={() => setLayout(layout + 1)}>↺ Tidy desk</button>
         </div>
@@ -285,15 +248,6 @@ export default function Desk() {
                           setFilter(e.target.value);
                         }}
                       />
-                      <button
-                        aria-pressed={favoritesOnly}
-                        onClick={() => {
-                          setLeaf(0);
-                          setFavoritesOnly(!favoritesOnly);
-                        }}
-                      >
-                        {favoritesOnly ? "★" : "☆"} Favorites
-                      </button>
                     </div>
                   </div>
                 )}
@@ -303,32 +257,21 @@ export default function Desk() {
                       {!visible.length && (
                         <p>
                           No recipes here.{" "}
-                          <button
-                            onClick={() => {
-                              setFilter("");
-                              setFavoritesOnly(false);
-                            }}
-                          >
-                            Show all
-                          </button>
+                          <button onClick={() => setFilter("")}>Show all</button>
                         </p>
                       )}
                       {visible.map((recipe) => (
                         <button
                           className="row"
                           data-chapter={
-                            !filter.trim() && !favoritesOnly && recipe === recipes[drinks.length]
+                            !filter.trim() && recipe === recipes[drinks.length]
                               ? ""
                               : undefined
                           }
                           key={recipe.id}
                           onClick={() => go("read", recipes.indexOf(recipe))}
                         >
-                          <small>
-                            {book.favorites.includes(recipe.id)
-                              ? "★"
-                              : String(recipes.indexOf(recipe) + 1).padStart(2, "0")}
-                          </small>
+                          <small>{String(recipes.indexOf(recipe) + 1).padStart(2, "0")}</small>
                           <span>{recipe.name}</span>
                         </button>
                       ))}
@@ -340,12 +283,11 @@ export default function Desk() {
                         {[r.kind, r.time, r.yield].filter((x) => x !== "Not specified").join(" · ")}
                       </small>
                       <h2>{r.name}</h2>
-                      <div className="tools">
-                        <button onClick={stamp} aria-pressed={favorite}>
-                          {favorite ? "★ Saved" : "☆ Save"}
-                        </button>
-                        {showCards && <button onClick={() => go("cards")}>View card</button>}
-                      </div>
+                      {showCards && (
+                        <div className="tools">
+                          <button onClick={() => go("cards")}>View card</button>
+                        </div>
+                      )}
                       <p>{r.description}</p>
                       {r.ingredientGroups?.map((g) => (
                         <Fragment key={g.title}>
@@ -434,13 +376,11 @@ export default function Desk() {
           <Item name="mail" label="Open guestbook" onTap={() => go("guest")}>
             <span>guestbook</span>
           </Item>
-          <Item name="seal" label={(favorite ? "Unsave " : "Save ") + r.name} onTap={stamp}>
-            <span>{favorite ? "★" : "☆"}</span>
-          </Item>
+          <PawStamp />
         </Fragment>
         {visits !== null && <div className="desk-visits">visits {String(visits).padStart(6, "0")}</div>}
         <div role="status" className="notice">
-          {notice || (temporary ? "Changes last until reload" : "")}
+          {temporary ? "Sound preference resets on reload" : ""}
         </div>
       </div>
     </main>

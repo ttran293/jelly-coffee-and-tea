@@ -1,6 +1,6 @@
 # Jelly's
 
-Open the Recipes tab to browse coffee, tea, and toppings. Drag objects around the desk, flip Jelly's photo, or open the envelope to stamp the guestbook. Favorites and desk preferences stay in the browser.
+Open the Recipes tab to browse coffee, tea, and toppings. Drag objects around the desk, flip Jelly's photo, or open the envelope to stamp the guestbook. Tap the wooden stamp to leave paw prints. Tidy desk clears them and resets the objects.
 
 The previous site is available at `/classic`. The desk's card preview is hidden while printing is on hold.
 
