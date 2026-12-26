@@ -10,6 +10,7 @@ import { useVisits } from "../use-visits";
 import { playPaper, setAudioEnabled, unlockAudio } from "../sound";
 import { Item, PawStamp, Photo } from "./objects";
 import { Guestbook } from "./guestbook";
+import { MusicPlayer } from "./music-player";
 
 const tabs = [
   { id: "cover", label: "Cover" },
@@ -149,10 +150,16 @@ export default function Desk() {
           ))}
         </h1>
         <div className="reset">
-          <button aria-pressed={sound} onClick={toggleSound}>
+          <button
+            aria-label="Music and desk sounds"
+            title={sound ? "Mute all sounds" : "Unmute all sounds"}
+            aria-pressed={sound}
+            onClick={toggleSound}
+          >
             ♪ {sound ? "on" : "off"}
           </button>
-          <button onClick={() => setLayout(layout + 1)}>↺ Tidy desk</button>
+          <MusicPlayer muted={!sound} />
+          <button aria-label="Tidy desk" title="Tidy desk" onClick={() => setLayout(layout + 1)}>↺<span> Tidy desk</span></button>
         </div>
         <section className={"journal " + (page === "cover" ? "" : "open")} aria-label="Recipe notebook">
           <nav className="tabs" aria-label="Notebook">
