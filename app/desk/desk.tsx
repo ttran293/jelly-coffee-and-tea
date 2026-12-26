@@ -142,25 +142,33 @@ export default function Desk() {
       }}
     >
       <div className="mat">
-        <h1 className="brand" aria-label="Jelly’s">
-          {Array.from("jelly’s", (letter, index) => (
-            <span key={index} aria-hidden="true" style={{ animationDelay: `${index * 65}ms` }}>
-              {letter}
-            </span>
-          ))}
-        </h1>
-        <div className="reset">
-          <button
-            aria-label="Music and desk sounds"
-            title={sound ? "Mute all sounds" : "Unmute all sounds"}
-            aria-pressed={sound}
-            onClick={toggleSound}
-          >
-            ♪ {sound ? "on" : "off"}
-          </button>
-          <MusicPlayer muted={!sound} />
-          <button aria-label="Tidy desk" title="Tidy desk" onClick={() => setLayout(layout + 1)}>↺<span> Tidy desk</span></button>
-        </div>
+        <header className="desk-header">
+          <h1 className="brand" aria-label="Jelly’s">
+            {Array.from("jelly’s", (letter, index) => (
+              <span key={index} aria-hidden="true" style={{ animationDelay: `${index * 65}ms` }}>
+                {letter}
+              </span>
+            ))}
+          </h1>
+          <div className="reset">
+            <button
+              aria-label="Music and desk sounds"
+              title={sound ? "Mute all sounds" : "Unmute all sounds"}
+              aria-pressed={sound}
+              onClick={toggleSound}
+            >
+              ♪ {sound ? "on" : "off"}
+            </button>
+            <MusicPlayer muted={!sound} />
+            <button
+              aria-label="Tidy desk"
+              title="Tidy desk"
+              onClick={() => setLayout(layout + 1)}
+            >
+              ↺<span> Tidy desk</span>
+            </button>
+          </div>
+        </header>
         <section className={"journal " + (page === "cover" ? "" : "open")} aria-label="Recipe notebook">
           <nav className="tabs" aria-label="Notebook">
             {tabs.map(({ id: tab, label }) => (
