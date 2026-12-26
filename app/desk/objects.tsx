@@ -121,13 +121,7 @@ export function Photo() {
     <Item name="photo" label="Flip Jelly’s photo" onTap={() => flip(!back)}>
       <span className="portrait" key={String(back)}>
         {back ? (
-          <span>
-            Jelly
-            <br />
-            Desk supervisor
-            <br />
-            U・ᴥ・U
-          </span>
+          <span>woof</span>
         ) : (
           <Image
             src="/desk/jelly-hammock.jpg"
@@ -139,7 +133,7 @@ export function Photo() {
           />
         )}
       </span>
-      <span className="caption">{back ? "↶" : "Jelly ♡"}</span>
+      <span className="caption">{back ? "\u00a0" : "Jelly ♡"}</span>
     </Item>
   );
 }
