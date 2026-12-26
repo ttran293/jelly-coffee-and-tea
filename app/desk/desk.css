@@ -764,23 +764,33 @@ body:has(#jdesk) {
 #jdesk .mark:disabled:hover {
   background: none;
 }
-#jdesk .next-leaf::after {
+#jdesk .cover-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(52px, 6cqw, 80px);
+  aspect-ratio: 1;
+  filter: drop-shadow(-2px -3px 3px #4c371b40);
+}
+#jdesk .cover-corner:focus-visible {
+  outline-offset: -4px;
+}
+#jdesk .cover-corner::after {
   content: "";
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 23px;
+  width: 76%;
   aspect-ratio: 1;
-  border-radius: 4px 0 0 0;
-  background: linear-gradient(135deg, #e3d9ba 0%, #f6edd2 47%, #b5a987 51%, #ddd5bb 72%);
-  box-shadow: -2px -2px 4px #654e2326;
-  transition: width 0.18s ease;
+  clip-path: polygon(0 100%, 3% 42%, 9% 12%, 12% 9%, 42% 3%, 100% 0);
+  background: linear-gradient(135deg, #fffef8 12%, #eee5cd 31%, #d2c5a6 47%, #aa9976 50%);
+  transition: width .24s ease;
 }
-#jdesk .next-leaf:is(:hover, :focus-visible)::after {
-  width: 29px;
+#jdesk .cover-corner:is(:hover, :focus-visible)::after {
+  width: 100%;
 }
 @media (prefers-reduced-motion: reduce) {
-  #jdesk .next-leaf::after {
+  #jdesk .cover-corner::after {
     transition: none;
   }
 }

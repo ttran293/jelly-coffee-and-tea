@@ -219,6 +219,12 @@ export default function Desk() {
                 <small>RECIPE NOTEBOOK &nbsp; / &nbsp; VOL. 01</small>
                 <h2>Coffee &amp; Tea</h2>
                 <MatchaGarden />
+                <button
+                  className="cover-corner"
+                  aria-label="Open recipe index"
+                  title="Turn to recipes"
+                  onClick={() => go("index")}
+                />
               </>
             ) : (
               <div className="inside">
@@ -285,7 +291,7 @@ export default function Desk() {
                   {leaf + 1} / {count}
                 </span>
                 {leaf + 1 < count ? (
-                  <button className="next-leaf" onClick={() => turn(leaf + 1)}>
+                  <button onClick={() => turn(leaf + 1)}>
                     Next →
                   </button>
                 ) : page === "read" ? (
