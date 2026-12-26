@@ -141,12 +141,13 @@ export default function Desk() {
       }}
     >
       <div className="mat">
-        <div className="brand">
-          <h1>jelly’s</h1>
-          <span>
-            <Image src="/desk/pup.png" width={44} height={32} alt="" />
-          </span>
-        </div>
+        <h1 className="brand" aria-label="Jelly’s">
+          {Array.from("jelly’s", (letter, index) => (
+            <span key={index} aria-hidden="true" style={{ animationDelay: `${index * 65}ms` }}>
+              {letter}
+            </span>
+          ))}
+        </h1>
         <div className="reset">
           <button aria-pressed={sound} onClick={toggleSound}>
             ♪ {sound ? "on" : "off"}

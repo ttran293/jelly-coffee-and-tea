@@ -56,15 +56,27 @@
 #jdesk .brand {
   left: 3%;
   top: 3%;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font: 16px monospace;
-}
-#jdesk .brand h1 {
   margin-block: 20px;
   font: italic 620 clamp(1.55rem, 3.1cqw, 2.5rem)/1.12 var(--display);
   letter-spacing: -0.05em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #jdesk .brand span {
+    display: inline-block;
+    animation: jelly-wave 9s ease-in-out infinite;
+  }
+  #jdesk .brand:hover span {
+    animation: jelly-hop 510ms ease-in-out;
+  }
+}
+@keyframes jelly-hop {
+  40% { transform: translateY(-.2em) rotate(-6deg); }
+  75% { transform: translateY(.04em) rotate(2deg); }
+}
+@keyframes jelly-wave {
+  0%, 8%, 100% { transform: none; }
+  3% { transform: translateY(-.16em) rotate(-5deg); }
+  6% { transform: translateY(.035em) rotate(2deg); }
 }
 #jdesk .reset {
   top: 4%;
@@ -557,9 +569,6 @@
     right: 16px;
     bottom: 20px;
   }
-  #jdesk .brand span {
-    display: none;
-  }
 }
 
 html:has(#jdesk) {
@@ -583,9 +592,6 @@ body:has(#jdesk) {
   overflow-x: clip;
 }
 
-#jdesk .brand img {
-  image-rendering: pixelated;
-}
 #jdesk .reset button {
   min-height: 30px;
 }
