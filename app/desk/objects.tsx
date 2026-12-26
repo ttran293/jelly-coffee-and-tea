@@ -1,5 +1,39 @@
 import Image from "next/image";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+
+export function tidyDesk(mat: HTMLElement, reset: () => void) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    reset();
+    return;
+  }
+
+  const items = () => Array.from(mat.querySelectorAll<HTMLButtonElement>("[data-desk-item]"));
+  const before = new Map(items().map((item) => [item.dataset.deskItem, item.getBoundingClientRect()]));
+  // Measure home positions using the current responsive layout before the next paint.
+  flushSync(reset);
+  let delay = 0;
+  for (const item of items()) {
+    const from = before.get(item.dataset.deskItem);
+    if (!from) continue;
+    const to = item.getBoundingClientRect();
+    const dx = from.left - to.left + (from.width - to.width) / 2;
+    const dy = from.top - to.top + (from.height - to.height) / 2;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 1) continue;
+    const motion = item.animate(
+      [{ translate: `${dx}px ${dy}px` }, { translate: "0px 0px" }],
+      {
+        duration: Math.min(850, 420 + distance * .55),
+        delay,
+        fill: "backwards",
+        easing: "cubic-bezier(.28,.04,.18,1)",
+      },
+    );
+    motion.id = "tidy";
+    delay += 55;
+  }
+}
 
 type ItemProps = { name: string; label: string; onTap: (item: HTMLButtonElement) => void; children: ReactNode };
 
@@ -8,10 +42,13 @@ export function Item({ name, label, onTap, children }: ItemProps) {
     null,
   );
   const [position, setPosition] = useState<{ left: string; top: string; translate: string }>();
+  const returning = useRef<Animation | undefined>(undefined);
 
   function start(e: PointerEvent<HTMLButtonElement>) {
     if (e.button !== 0 || !e.isPrimary) return;
     const b = e.currentTarget;
+    returning.current = b.getAnimations().find((animation) => animation.id === "tidy");
+    returning.current?.pause();
     // offsetLeft omits the translation from the previous drop.
     const bounds = b.getBoundingClientRect();
     const mat = b.parentElement!.getBoundingClientRect();
@@ -34,6 +71,8 @@ export function Item({ name, label, onTap, children }: ItemProps) {
     const dx = e.clientX - origin.x,
       dy = e.clientY - origin.y;
     if (!origin.moved && Math.hypot(dx, dy) < 6) return;
+    returning.current?.cancel();
+    returning.current = undefined;
     origin.moved = true;
     // Fractional positions keep objects reachable after a resize.
     const viewport = document.documentElement.clientWidth;
@@ -50,11 +89,16 @@ export function Item({ name, label, onTap, children }: ItemProps) {
   return (
     <button
       className={"obj " + name}
+      data-desk-item={name}
       style={position}
       aria-label={label}
       title={label}
       onPointerDown={start}
       onPointerMove={move}
+      onLostPointerCapture={() => {
+        returning.current?.play();
+        returning.current = undefined;
+      }}
       onPointerCancel={() => {
         drag.current = null;
       }}

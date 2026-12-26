@@ -8,7 +8,7 @@ import { recipes, drinks } from "../recipes";
 import { MatchaGarden } from "../matcha-garden";
 import { useVisits } from "../use-visits";
 import { playPaper, setAudioEnabled, unlockAudio } from "../sound";
-import { Item, PawStamp, Photo } from "./objects";
+import { Item, PawStamp, Photo, tidyDesk } from "./objects";
 import { Guestbook } from "./guestbook";
 import { MusicPlayer } from "./music-player";
 
@@ -28,6 +28,7 @@ export default function Desk() {
   const [temporary, setTemporary] = useState(false);
   const [checked, setChecked] = useState<string[]>([]);
   const [layout, setLayout] = useState(0);
+  const mat = useRef<HTMLDivElement>(null);
   const { content, leaf, count, setLeaf } = useLeaves(page + number);
   const { sheet, overlay, fold, prepareTurn } = usePageTurn(page + number + ":" + leaf);
   const swipe = useRef<{ x: number; y: number } | null>(null);
@@ -141,7 +142,7 @@ export default function Desk() {
         if (sound) unlockAudio();
       }}
     >
-      <div className="mat">
+      <div className="mat" ref={mat}>
         <header className="desk-header">
           <h1 className="brand" aria-label="Jelly’s">
             {Array.from("jelly’s", (letter, index) => (
@@ -163,7 +164,7 @@ export default function Desk() {
             <button
               aria-label="Tidy desk"
               title="Tidy desk"
-              onClick={() => setLayout(layout + 1)}
+              onClick={() => tidyDesk(mat.current!, () => setLayout((value) => value + 1))}
             >
               ↺<span> Tidy desk</span>
             </button>
